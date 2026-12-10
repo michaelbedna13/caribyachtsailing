@@ -651,13 +651,13 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 .pc-reg{color:var(--brass-light);font-size:15px;font-weight:600;text-shadow:0 1px 12px rgba(6,13,20,.6)}
 .pcard h3{margin-top:0;font-size:clamp(28px,2.4vw,36px);line-height:1.08;text-wrap:balance;text-shadow:0 2px 24px rgba(6,13,20,.35)}
 .pcard:nth-child(-n+2) h3{font-size:clamp(32px,3.2vw,50px)}
-.pc-foot{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.24);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.pc-date{color:rgba(255,255,255,.82);font-size:16px}
-.pc-foot .line-link{padding:11px 18px;border-color:rgba(255,255,255,.6)}
+.pc-foot{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pc-date{color:var(--brass-light);font-size:16px;font-weight:500}
+/* Celá karta je odkaz, šipka jen naznačuje směr */
+.pc-arrow{flex:none;width:40px;height:14px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7h38M32 1l6 6-6 6' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 7h38M32 1l6 6-6 6' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center/contain;transition:transform .5s var(--eo)}
 @media (hover:hover) and (pointer:fine){
   .pcard:hover .pc-img img{transform:scale(1.06)}
-  .pcard:hover .line-link{background:#fff;border-color:#fff;color:var(--ink)}
-  .pcard:hover .line-link::after{transform:translateX(4px)}
+  .pcard:hover .pc-arrow{transform:translateX(8px)}
 }
 /* Jedno odhalení: karty naběhnou postupně, když sekce dojede do obrazu */
 .pcards.reveal{opacity:1}
