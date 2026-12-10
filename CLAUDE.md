@@ -27,6 +27,7 @@ Statický vícestránkový web (HTML, CSS, JS) bez build kroku. Hostováno na Gi
 ## Struktura
 - Sdílené styly a skript: `assets/styles.css`, `assets/main.js`. Hlavička a patička jsou na každé stránce stejné, při změně upravit všude.
 - Odkazy jsou relativní a vedou na složky (`kapitani/`), ne na `index.html`.
+- Úvod, pořadí sekcí: hero, o firmě (ivory), plán plaveb (tmavá), destinace (bílá), kapitáni jako řada portrétů `.crew-strip` (ivory, karta vede na profil na Náš příběh), reference (bílá), firemní plavby (tmavá), služby jako seznam s tenkými linkami `.svc-grid` (bílá), závěrečný banner.
 - Plán plaveb: stránka `plan-plaveb/` (adresa bez roku, každý rok se jen přepíše) a karty na úvodu (`#plan-plaveb`), které na ni vedou.
 - Nová destinace: zkopírovat existující destinaci ve stejné oblasti (např. `destinace/stredomori/turecko/`), pak přidat kartu na stránku oblasti (např. `destinace/stredomori/index.html`), podle potřeby na úvod a do `sitemap.xml`.
 - Staré adresy z původního webu: GitHub Pages neumí přesměrování 301. Jednotlivá stará adresa dostane vlastní složku s přesměrovací stránkou (vzor např. `kapitani/index.html`: canonical, meta refresh a `location.replace`). Celé skupiny adres (např. `/kategorie/*`) se přesměrují skriptem v `404.html`.
