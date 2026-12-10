@@ -582,6 +582,10 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 .cap-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 22%;filter:grayscale(1) contrast(1.1) brightness(.8);transition:transform 1.6s var(--ease)}
 .cap-top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,33,.25) 0%,rgba(11,22,33,.85) 100%)}
 .captain:hover .cap-top img{transform:scale(1.05)}
+/* Portréty kapitánů: obličej v horní třetině */
+.cap-top img[src*="kapitani/"]{object-position:50% 30%}
+/* Skutečné portréty jsou čtvercové: karta s fotkou čtvercová, aby obličej nebyl pod číslem */
+.cap-top:has(img[src*="kapitani/"]){aspect-ratio:1/1!important}
 .cap-fig{position:relative;z-index:1;padding:24px 28px}
 .cap-fig strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(40px,3.4vw,54px);line-height:1;color:#fff}
 .cap-fig span{display:block;margin-top:8px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--brass-light)}
