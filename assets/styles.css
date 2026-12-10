@@ -849,12 +849,13 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* ===== Služby ===== */
 /* Přehled služeb na úvodu */
-.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.svc-grid li{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.svc-grid a{display:block;height:100%;padding:30px 28px;text-decoration:none;color:inherit;transition:background-color .3s}
-.svc-grid a:hover{background:var(--ivory)}
-.svc-grid h3{font-size:24px}
-.svc-grid p{margin-top:8px;color:var(--ink);font-size:16px}
+/* Služby na úvodu: seznam ve sloupcích, jen tenké linky */
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(20px,3vw,48px);row-gap:clamp(28px,4vh,44px)}
+.svc-grid a{display:block;padding-top:18px;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.svc-grid h3{font-size:clamp(19px,1.5vw,22px);transition:color .2s}
+.svc-grid p{margin-top:6px;color:var(--stone);font-size:15px;line-height:1.55}
+.svc-grid a:hover h3,.svc-grid a:focus-visible h3{color:var(--brass-text)}
+.svc-grid a:hover{border-top-color:var(--brass)}
 @media (max-width:960px){.svc-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.svc-grid{grid-template-columns:1fr}}
 
@@ -1114,3 +1115,23 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 .intro .statement,.origin-lead,.o-boats,.quotes blockquote p,.bespoke-banner .examples,.thanks-sum{font-weight:300}
 .quotes.featured li + li blockquote p{font-weight:400}
 .menu nav a{font-weight:500}
+
+/* ===== Kapitáni na úvodu: jedna řada portrétů, celá karta vede na profil ===== */
+.crew-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin:0;padding:0;list-style:none}
+.cs-card{display:block;text-decoration:none;color:inherit}
+.cs-img{aspect-ratio:4/5;overflow:hidden;background:var(--midnight)}
+.cs-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05);transition:transform 1.2s cubic-bezier(.23,1,.32,1),filter .6s ease}
+.cs-card h3{margin-top:16px;font-size:clamp(19px,1.5vw,23px);font-weight:700;transition:color .2s}
+.cs-role{display:block;margin-top:4px;color:var(--stone);font-size:15px}
+@media (hover:hover) and (pointer:fine){
+  .cs-card:hover .cs-img img{transform:scale(1.04);filter:grayscale(.15) contrast(1.05)}
+  .cs-card:hover h3{color:var(--brass-text)}
+}
+.cs-card:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+@media (max-width:960px){
+  .crew-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-1.5rem;padding:0 1.5rem 4px;scroll-padding-inline:1.5rem;scrollbar-width:none}
+  .crew-strip::-webkit-scrollbar{display:none}
+  .crew-strip li{flex:0 0 clamp(200px,40vw,260px);scroll-snap-align:start}
+}
+@media (max-width:520px){.crew-strip li{flex-basis:62%}}
+@media (prefers-reduced-motion:reduce){.cs-card:hover .cs-img img{transform:none}}
