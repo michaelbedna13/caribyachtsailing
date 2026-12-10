@@ -32,7 +32,7 @@ body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);f
 main{overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.01em;word-spacing:.06em;text-wrap:balance}
 p{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 .wrap{width:min(1240px, 100% - 3rem);margin-inline:auto}
@@ -44,7 +44,7 @@ a,button,summary,label{touch-action:manipulation}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===== Typografie a tlačítka ===== */
-.kicker{display:block;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-text)}
+.kicker{display:block;font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:0;color:var(--brass-text)}
 .dark .kicker{color:var(--brass-light)}
 .on-image .kicker{color:rgba(255,255,255,.85)}
 
@@ -277,7 +277,7 @@ a,button,summary,label{touch-action:manipulation}
 .figures2 div{padding:0 32px;border-left:1px solid var(--line)}
 .figures2 div:first-child{padding-left:0;border-left:0}
 .figures2 strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(32px,2.8vw,44px);line-height:1;color:var(--ink)}
-.figures2 span{display:block;margin-top:10px;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);max-width:140px;line-height:1.45}
+.figures2 span{display:block;margin-top:10px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--stone);max-width:140px;line-height:1.45}
 
 /* Fotky nikdy vyšší než zhruba dvě třetiny okna */
 /* Fotka s pevným poměrem a max-height se jinak na nízkém okně zúží, místo aby se ořízla */
@@ -307,7 +307,7 @@ a,button,summary,label{touch-action:manipulation}
 .dark .process li{border-color:var(--line-d)}
 .process li::before{content:counter(s, upper-roman);display:block;font-family:var(--serif);font-size:34px;line-height:1;color:var(--brass);margin-bottom:22px}
 .dark .process li::before{color:var(--brass-light)}
-.process h4,.process h3{font-family:var(--sans);font-weight:500;font-size:14px;letter-spacing:.2em;text-transform:uppercase;line-height:1.5}
+.process h4,.process h3{font-family:var(--sans);font-weight:600;font-size:17px;letter-spacing:0;line-height:1.4}
 .process p{margin-top:12px;color:var(--ink);font-size:16px}
 .dark .process p{color:rgba(255,255,255,.8)}
 /* Ukázkový program: tři sloupce jen na desktopu */
@@ -318,7 +318,7 @@ a,button,summary,label{touch-action:manipulation}
   .process,.process.p3{grid-template-columns:1fr;gap:0}
   .process li{display:grid;grid-template-columns:52px 1fr;column-gap:12px;padding:22px 0}
   .process li::before{grid-row:span 2;margin:0;font-size:30px}
-  .process h4,.process h3{font-size:13px;letter-spacing:.14em;line-height:1.5}
+  .process h4,.process h3{font-size:15px;letter-spacing:0;line-height:1.5}
   .process p{margin-top:6px}
 }
 
@@ -352,7 +352,7 @@ a,button,summary,label{touch-action:manipulation}
 .facts dl{margin:0;display:grid;grid-template-columns:repeat(4,1fr)}
 .facts div{padding:30px 24px 30px 0}
 .facts div + div{padding-left:24px;border-left:1px solid var(--line)}
-.facts dt{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+.facts dt{font-size:14px;font-weight:500;letter-spacing:0;color:var(--stone)}
 .facts dd{margin:6px 0 0;font-family:var(--serif);font-size:22px;line-height:1.3}
 .facts .crumbs{border-bottom:1px solid var(--line)}
 @media (min-width:761px){.facts div{padding-top:22px;padding-bottom:22px}}
@@ -449,7 +449,7 @@ a,button,summary,label{touch-action:manipulation}
 .panel h3{font-size:clamp(28px,2.6vw,36px)}
 .panel p{margin-top:14px;color:var(--ink);flex:1}
 .panel dl{margin:28px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
-.panel dt{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);padding-top:2px}
+.panel dt{font-size:14px;font-weight:500;letter-spacing:0;color:var(--stone);padding-top:2px}
 .panel dd{margin:0;font-weight:500}
 @media (min-width:761px) and (max-height:820px){.panel{padding:28px}}
 @media (max-width:900px){.panels{grid-template-columns:1fr}}
@@ -506,7 +506,7 @@ a,button,summary,label{touch-action:manipulation}
 .compare{margin-top:clamp(40px,5vw,72px);border-bottom:1px solid var(--line)}
 .cmp-head{display:none}
 .cmp-row{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(20px,3vw,48px);padding:20px 0 22px;border-top:1px solid var(--line)}
-.cmp-label{grid-column:1 / -1;margin-bottom:12px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.cmp-label{grid-column:1 / -1;margin-bottom:12px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--stone)}
 .cmp-cell{min-width:0}
 .scale{display:flex;gap:5px}
 .scale i{display:block;flex:0 1 44px;height:4px;background:var(--line)}
@@ -567,10 +567,10 @@ a,button,summary,label{touch-action:manipulation}
 .captain:hover .cap-top img{transform:scale(1.05)}
 .cap-fig{position:relative;z-index:1;padding:24px 28px}
 .cap-fig strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(40px,3.4vw,54px);line-height:1;color:#fff}
-.cap-fig span{display:block;margin-top:8px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-light)}
+.cap-fig span{display:block;margin-top:8px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--brass-light)}
 .cap-body{padding:26px 28px 30px;display:flex;flex-direction:column;flex:1}
 .cap-body h3{font-size:clamp(24px,2.1vw,30px)}
-.cap-body .role{display:block;margin-top:6px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-text)}
+.cap-body .role{display:block;margin-top:6px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--brass-text)}
 .cap-body p{margin-top:12px;color:var(--ink);flex:1;font-size:16px}
 .cap-body .line-link{margin-top:22px;align-self:flex-start}
 @media (min-width:761px){
@@ -601,10 +601,10 @@ a,button,summary,label{touch-action:manipulation}
 @keyframes cd-in{from{opacity:0;transform:translateY(12px)}}
 .cap-detail .q-sail{color:var(--ivory);width:clamp(220px,26vw,340px);height:clamp(220px,26vw,340px);right:-30px;bottom:-40px}
 .cap-detail h4{font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.6vw,38px);line-height:1.1}
-.cap-detail .role{display:block;margin-top:8px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-text)}
+.cap-detail .role{display:block;margin-top:8px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--brass-text)}
 .cd-facts{margin:30px 0 0;border-bottom:1px solid var(--line)}
 .cd-facts div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.cd-facts dt{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);padding-top:3px}
+.cd-facts dt{font-size:14px;font-weight:500;letter-spacing:0;color:var(--stone);padding-top:3px}
 .cd-facts dd{margin:0;font-size:16px}
 .cd-text p{color:var(--ink);max-width:640px}
 .cd-text p + p{margin-top:14px}
@@ -722,16 +722,16 @@ a,button,summary,label{touch-action:manipulation}
 .origin-lead{font-family:var(--serif);font-size:clamp(22px,min(2.4vw,4vh),34px);line-height:1.3;max-width:26ch;margin:0 auto;text-align:center}
 .origin-line{margin-top:clamp(32px,6vh,80px);display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:clamp(20px,3vw,40px)}
 .o-end strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(56px,min(8vw,13vh),120px);line-height:.9;color:var(--ink)}
-.o-end span{display:block;margin-top:14px;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);max-width:200px;line-height:1.5}
+.o-end span{display:block;margin-top:14px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--stone);max-width:200px;line-height:1.5}
 .o-end:last-child{text-align:right}
 .o-end:last-child span{margin-left:auto}
 .o-mid{position:relative;height:90px;margin-bottom:46px}
 .o-rope{position:absolute;left:0;right:0;bottom:24px;border-top:2px dashed var(--brass)}
 .o-boat{position:absolute;bottom:14px;left:0;width:54px;height:54px;animation:osail 14s ease-in-out 2 alternate forwards}
 @keyframes osail{from{left:0}to{left:calc(100% - 54px)}}
-.o-years{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-text)}
+.o-years{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0;color:var(--brass-text)}
 .o-boats{margin-top:clamp(40px,7vh,90px);text-align:center;font-family:var(--serif);font-size:clamp(22px,2.2vw,30px)}
-.o-boats span{display:block;margin-bottom:10px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+.o-boats span{display:block;margin-bottom:10px;font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:0;color:var(--stone)}
 @media (max-width:760px){
   .origin-line{grid-template-columns:1fr;text-align:center;gap:10px}
   .o-end:last-child{text-align:center}.o-end span,.o-end:last-child span{margin:10px auto 0}
@@ -879,7 +879,7 @@ a,button,summary,label{touch-action:manipulation}
 /* ===== Praktické informace u destinací ===== */
 .info{display:grid;grid-template-columns:repeat(4,1fr);column-gap:clamp(24px,3vw,48px);margin:0;border-bottom:1px solid var(--line)}
 .info div{padding:22px 0 26px;border-top:1px solid var(--line)}
-.info dt{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.info dt{font-size:14px;font-weight:500;letter-spacing:0;color:var(--stone)}
 .info dd{margin:8px 0 0;font-size:16px;line-height:1.6}
 @media (max-width:960px){.info{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.info{grid-template-columns:1fr}}
@@ -891,7 +891,7 @@ a,button,summary,label{touch-action:manipulation}
 .quotes blockquote p{font-family:var(--serif);font-size:clamp(21px,1.9vw,25px);line-height:1.4}
 .quotes .who{margin-top:22px;display:grid;gap:2px}
 .quotes .who strong{font-weight:500;font-size:16px}
-.quotes .who span{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-text)}
+.quotes .who span{font-size:14px;font-weight:500;letter-spacing:0;color:var(--brass-text)}
 /* Úvod: reference jako karty s jemným stínem (výjimka z pravidla bez stínů, viz CLAUDE.md).
    Hlavní citace velká vlevo, dvě menší vpravo, v rohu vodoznak plachetnice z loga. */
 .quotes.featured{grid-template-columns:6fr 5fr;gap:clamp(20px,2.4vw,32px);align-items:stretch}
@@ -899,6 +899,9 @@ a,button,summary,label{touch-action:manipulation}
 .quotes.featured li:first-child{grid-row:span 2;padding:clamp(32px,3.4vw,52px);justify-content:space-between}
 .quotes.featured li:first-child blockquote p{font-size:clamp(26px,2.3vw,34px);line-height:1.28;letter-spacing:-.005em;max-width:24ch}
 .quotes.featured li + li blockquote p{font-size:clamp(18px,1.3vw,20px)}
+/* Menší citace v textovém písmu, čtou se lépe než v nadpisovém */
+.quotes.featured li + li blockquote p{font-family:var(--sans);font-weight:400;font-size:clamp(17px,1.25vw,19px);line-height:1.6}
+
 .quotes.featured .who{margin-top:28px}
 .quotes.featured li:first-child .who{margin-top:40px;padding-top:20px;border-top:1px solid var(--brass-light);max-width:220px}
 .q-sail{position:absolute;right:-18px;bottom:-22px;z-index:-1;width:140px;height:140px;color:var(--ivory);opacity:1;pointer-events:none}
@@ -933,7 +936,7 @@ a,button,summary,label{touch-action:manipulation}
 .contact-info .people{margin:44px 0 0;display:grid;gap:0}
 .contact-info .people div{padding:18px 0;border-top:1px solid var(--line);display:grid;gap:2px}
 .contact-info .people div:last-child{border-bottom:1px solid var(--line)}
-.contact-info .people dt{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.contact-info .people dt{font-size:14px;font-weight:500;letter-spacing:0;color:var(--stone)}
 .contact-info .people dd{margin:0}
 .contact-info .people a{font-family:var(--serif);font-size:26px;text-decoration:none;color:var(--ink);line-height:1.3}
 .contact-info .people a:hover{color:var(--brass-text)}
@@ -946,7 +949,7 @@ a,button,summary,label{touch-action:manipulation}
 .people-big{margin:0;display:grid;gap:0}
 .people-big div{padding:22px 0;border-top:1px solid var(--line);display:grid;gap:4px}
 .people-big div:last-child{border-bottom:1px solid var(--line)}
-.people-big dt{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.people-big dt{font-size:14px;font-weight:500;letter-spacing:0;color:var(--stone)}
 .people-big dd{margin:0}
 .people-big a{font-family:var(--serif);font-size:clamp(26px,2.6vw,38px);line-height:1.2;text-decoration:none;color:var(--ink)}
 .people-big a:hover{color:var(--brass-text)}
@@ -999,7 +1002,7 @@ a,button,summary,label{touch-action:manipulation}
 .field label.check,.check{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:15px;font-weight:400;color:var(--ink);cursor:pointer}
 .check input{width:18px;height:18px;margin:0;accent-color:var(--midnight);flex:none}
 .qsummary{grid-column:1 / -1;background:var(--ivory);padding:18px 22px;border-left:3px solid var(--brass)}
-.qsummary span{display:block;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.qsummary span{display:block;font-size:14px;font-weight:500;letter-spacing:0;color:var(--stone)}
 .qsummary p{margin-top:6px;font-family:var(--serif);font-size:21px;line-height:1.35;min-height:1.35em}
 .form-status{grid-column:1 / -1;font-size:15px;margin:0}
 .form-status.err{color:#B3261E}
@@ -1027,7 +1030,7 @@ a,button,summary,label{touch-action:manipulation}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:64px;border-bottom:1px solid var(--line-d)}
 .footer .logo{color:#fff;gap:14px}
 .footer .about{margin-top:24px;max-width:280px}
-.footer h2{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#fff;margin-bottom:18px}
+.footer h2{font-family:var(--sans);font-weight:500;font-size:14px;letter-spacing:0;color:#fff;margin-bottom:18px}
 .footer ul{display:grid;gap:8px}
 /* Mobil: větší plocha pro prst u odkazů v patičce, rozestupy zůstávají skoro stejné */
 @media (max-width:760px),(pointer:coarse){.footer ul{gap:0}.footer li a{display:inline-block;padding:5px 0}}
