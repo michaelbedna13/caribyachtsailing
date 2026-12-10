@@ -423,6 +423,19 @@ a,button,summary,label{touch-action:manipulation}
 .region .lead{margin-top:18px;font-weight:500;color:var(--ink)}
 .region p{margin-top:14px;color:var(--ink);max-width:460px}
 .region .line-link{margin-top:30px}
+/* Stránka Plán plaveb */
+.plan-page .region p.plan-when{margin-top:16px;color:var(--stone);font-size:16px}
+.plan-cta{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.region .plan-cta .line-link{margin-top:0}
+.btn-ink{background:var(--midnight);border-color:var(--midnight);color:#fff}
+.btn-ink:hover{background:var(--brass-text);border-color:var(--brass-text);color:#fff}
+.plan-page .region{scroll-margin-top:100px}
+/* Karty bez nadpisku: odstup nadpisu od fotky */
+.dcard .img + h3{margin-top:24px}
+.car-track .dcard .img + h3{margin-top:16px}
+.page-head h1:first-child{margin-top:0}
+a.kicker{text-decoration:none}
+a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 /* Pobřeží oblasti jemně za textem */
 .region-text{position:relative;isolation:isolate}
 .region-text::before{content:"";position:absolute;inset:-18% -14%;z-index:-1;pointer-events:none;background:center/cover no-repeat;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
