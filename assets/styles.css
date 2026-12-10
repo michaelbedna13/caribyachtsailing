@@ -1212,3 +1212,11 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 .menu .menu-sub{display:flex;flex-direction:column;margin:0 0 8px 2px;padding-left:16px;border-left:1px solid var(--line-d)}
 .menu .menu-sub a{font-family:var(--sans);font-weight:400;font-size:17px;line-height:2.1;opacity:.75}
 @media (prefers-reduced-motion:reduce){.nav-sub{transition:opacity .1s}}
+/* Stránka oblasti: seznam destinací v kartě s mapkou */
+.di-list{margin:0;padding:6px 24px 10px;list-style:none}
+.di-list li+li{border-top:1px solid var(--line)}
+.di-list a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:clamp(17px,1.35vw,20px);transition:color .2s}
+.di-list a::after{content:"";flex:none;width:20px;height:9px;background:currentColor;opacity:.45;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M0 5h20M16 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M0 5h20M16 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat center/contain;transition:transform .3s cubic-bezier(.23,1,.32,1),opacity .2s}
+.di-list a:hover,.di-list a:focus-visible{color:var(--brass-text)}
+.di-list a:hover::after,.di-list a:focus-visible::after{transform:translateX(4px);opacity:1}
+.dm-map a:hover .dm-pin,.dm-map a:focus-visible .dm-pin{fill:var(--brass)}
