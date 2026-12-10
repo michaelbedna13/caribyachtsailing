@@ -445,3 +445,9 @@ document.querySelectorAll('[data-vmap]').forEach(function(map){
     el.addEventListener('focus',function(){ hl(slug,true); }); el.addEventListener('blur',function(){ hl(slug,false); });
   });
 });
+
+// Mobilní menu: oblasti pod „Destinace“ se rozbalí šipkou
+document.querySelectorAll('.menu-dd').forEach(function(b){
+  var sub=document.getElementById(b.getAttribute('aria-controls'));
+  b.addEventListener('click',function(e){ e.stopPropagation(); var on=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',on); b.setAttribute('aria-label',on?'Skrýt oblasti':'Zobrazit oblasti'); sub.hidden=!on; });
+});

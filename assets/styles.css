@@ -1220,3 +1220,8 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 .di-list a:hover,.di-list a:focus-visible{color:var(--brass-text)}
 .di-list a:hover::after,.di-list a:focus-visible::after{transform:translateX(4px);opacity:1}
 .dm-map a:hover .dm-pin,.dm-map a:focus-visible .dm-pin{fill:var(--brass)}
+.menu-row{display:flex;align-items:center;gap:14px}
+.menu-dd{flex:none;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#fff;cursor:pointer;padding:0}
+.menu-dd::before{content:"";width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s cubic-bezier(.23,1,.32,1)}
+.menu-dd[aria-expanded="true"]::before{transform:translateY(2px) rotate(225deg)}
+.menu .menu-sub[hidden]{display:none}

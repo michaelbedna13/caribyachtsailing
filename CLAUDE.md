@@ -25,7 +25,7 @@ Statický vícestránkový web (HTML, CSS, JS) bez build kroku. Hostováno na Gi
 - Výjimka: stránka Destinace má „Mapu plaveb“ (`.vmap`, pevnina `assets/img/svet.svg`). Je to obsah, ne pozadí: mapa zůstává na místě a při posouvání se přibližuje k oblastem. Při přidání destinace doplnit i její bod a odkaz do mapy.
 
 ## Struktura
-- Sdílené styly a skript: `assets/styles.css`, `assets/main.js`. Hlavička a patička jsou na každé stránce stejné, při změně upravit všude. V hlavičce má „Destinace“ rozbalovací nabídku čtyř oblastí (`.nav-dd`), v mobilním menu je pod ní podnabídka (`.menu-sub`).
+- Sdílené styly a skript: `assets/styles.css`, `assets/main.js`. Hlavička a patička jsou na každé stránce stejné, při změně upravit všude. V hlavičce má „Destinace“ rozbalovací nabídku čtyř oblastí (`.nav-dd`), v mobilním menu je pod ní sbalená podnabídka (`.menu-sub`), rozbalí se šipkou (`.menu-dd`).
 - Odkazy jsou relativní a vedou na složky (`kapitani/`), ne na `index.html`.
 - Úvod, pořadí sekcí: hero, o firmě (ivory), plán plaveb (tmavá), destinace (bílá), kapitáni jako řada portrétů `.crew-strip` (ivory, karta vede na profil na Náš příběh), reference (bílá), firemní plavby (tmavá), služby jako seznam s tenkými linkami `.svc-grid` (bílá), závěrečný banner.
 - Plán plaveb: stránka `plan-plaveb/` (adresa bez roku, každý rok se jen přepíše) a karty na úvodu (`#plan-plaveb`), které na ni vedou.
