@@ -196,6 +196,15 @@ a,button,summary,label{touch-action:manipulation}
 @media (min-width:761px){.dcards .dcard .img{width:100%;aspect-ratio:4/5;max-height:50vh}}
 @media (max-width:960px){.dcards{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.dcards{grid-template-columns:1fr;gap:56px}.dcard .img{aspect-ratio:4/3.6}}
+/* Oblast se dvěma hlavními destinacemi: první dvě karty větší (Severní moře: Norsko a Švédsko) */
+@media (min-width:961px){
+  .dcards.lead2{grid-template-columns:repeat(6,1fr)}
+  .dcards.lead2 .dcard{grid-column:span 2}
+  .dcards.lead2 .dcard:nth-child(-n+2){grid-column:span 3}
+  .dcards.lead2 .dcard:nth-child(-n+2) .img{aspect-ratio:4/3;max-height:56vh}
+  .dcards.lead2 .dcard:nth-child(-n+2) h3{font-size:clamp(34px,3.2vw,48px)}
+  .dcards.lead2 .dcard:nth-child(-n+2) p{max-width:460px}
+}
 
 /* ===== Kolotoč destinací (úvod) ===== */
 .carousel{--cw:clamp(280px,30vw,440px);--gap:clamp(20px,2.4vw,40px);margin-inline:calc(50% - 50vw);position:relative}
@@ -607,6 +616,21 @@ a,button,summary,label{touch-action:manipulation}
 }
 @media (prefers-reduced-motion:reduce){.cap-detail:not([hidden]){animation:none}}
 
+/* ===== Plán plaveb (úvod) ===== */
+.plan{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.plan li{display:grid;grid-template-columns:150px minmax(0,1fr) 260px auto;gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(24px,3.4vh,34px) 0;border-top:1px solid var(--line)}
+.plan .pl-k{display:block;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.plan .pl-v{display:block;margin-top:4px;font-weight:500;color:var(--ink)}
+.plan .pl-v.tbd{color:var(--stone);font-weight:400}
+.plan .kicker{color:var(--brass-text)}
+.plan h3{margin-top:6px;font-size:clamp(26px,2.4vw,34px)}
+.plan .pl-what p{margin-top:6px;color:var(--stone);font-size:16px}
+.plan .pl-meta{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:960px){
+  .plan li{grid-template-columns:1fr 2fr;grid-template-areas:"what what" "when meta" "cta cta";align-items:start;gap:16px 24px}
+  .plan .pl-what{grid-area:what}.plan .pl-when{grid-area:when}.plan .pl-meta{grid-area:meta}.plan .pl-cta{grid-area:cta}
+}
+
 /* ===== Mapa plaveb (Destinace): mapa zůstává na místě, při posouvání se přibližuje k oblastem ===== */
 .vmap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(32px,5vw,80px)}
 .vmap-stage{position:sticky;top:110px;height:calc(100vh - 150px);max-height:760px;align-self:start}
@@ -791,6 +815,9 @@ a,button,summary,label{touch-action:manipulation}
 .svc .body{margin-top:14px}
 .svc .body p{color:var(--stone);max-width:680px}
 .svc .body p + p{margin-top:16px}
+.svc-docs{margin:14px 0 0;padding:0;list-style:none;max-width:680px;border-bottom:1px solid var(--line)}
+.svc-docs li{padding:10px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink)}
+.svc .body .svc-docs + p{margin-top:24px}
 .svc-list .svc .svc-cta{margin-top:22px}
 @media (max-width:900px){
   .svc-group,.svc-group.rev{grid-template-columns:1fr;gap:36px}
