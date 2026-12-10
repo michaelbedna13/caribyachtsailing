@@ -1235,3 +1235,13 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 .menu-dd::before{content:"";width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s cubic-bezier(.23,1,.32,1)}
 .menu-dd[aria-expanded="true"]::before{transform:translateY(2px) rotate(225deg)}
 .menu .menu-sub[hidden]{display:none}
+
+/* Stránka oblasti: úvodní text vlevo (zůstává na místě), karty destinací vpravo; na mobilu pod sebou */
+.region-page{padding-top:clamp(28px,4vh,44px)}
+.region-page .crumbs{padding:0 0 clamp(28px,4vh,44px);border:0}
+.rp-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:start}
+.rp-text{position:sticky;top:110px}
+.rp-cards{grid-template-columns:1fr 1fr;gap:clamp(28px,3vw,44px) clamp(18px,2vw,28px)}
+.rp-cards .dcard .img{aspect-ratio:4/3;max-height:none}
+@media (max-width:900px){.rp-grid{grid-template-columns:1fr}.rp-text{position:static}}
+@media (max-width:560px){.rp-cards{grid-template-columns:1fr}}
