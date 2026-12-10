@@ -639,6 +639,8 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* ===== Plán plaveb (úvod): fotka přes celou kartu, text dole na tmavém přechodu; na mobilu vodorovný pás ===== */
 .pcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+/* Na širokém desktopu řada karet o kus širší než obsah stránky */
+@media (min-width:1101px){.pcards{width:min(1360px,calc(100vw - 3rem));margin-inline:calc((100% - min(1360px,calc(100vw - 3rem)))/2)}}
 .pcard{--eo:cubic-bezier(.23,1,.32,1);position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;aspect-ratio:3/4.4;background:var(--midnight-2);color:#fff;text-decoration:none;transition:transform .16s ease-out}
 .pcard:active{transform:scale(.99)}
 .pcard:focus-visible{outline:2px solid var(--brass-light);outline-offset:4px}
@@ -648,7 +650,7 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 .pc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,13,20,.08) 0%,rgba(6,13,20,.15) 25%,rgba(6,13,20,.62) 52%,rgba(6,13,20,.92) 100%);transition:opacity .5s var(--eo)}
 .pc-body{width:100%;padding:clamp(18px,1.6vw,26px)}
 .pc-reg{color:var(--brass-light);font-size:15px;font-weight:600;text-shadow:0 1px 12px rgba(6,13,20,.6)}
-.pcard h3{margin-top:0;font-size:clamp(22px,1.75vw,28px);line-height:1.08;text-wrap:balance;text-shadow:0 2px 24px rgba(6,13,20,.35)}
+.pcard h3{margin-top:0;font-size:clamp(23px,1.9vw,30px);line-height:1.08;text-wrap:balance;text-shadow:0 2px 24px rgba(6,13,20,.35)}
 .pc-foot{margin-top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .pc-date{color:var(--brass-light);font-size:15px;font-weight:500}
 /* Tlačítko vidět vždy, i na mobilu bez najetí myší */
