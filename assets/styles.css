@@ -200,6 +200,10 @@ a,button,summary,label{touch-action:manipulation}
 .dcard h3{margin-top:12px;font-size:clamp(30px,2.6vw,40px)}
 .dcard p{margin-top:12px;color:var(--ink);max-width:380px}
 .dcard .line-link{margin-top:22px}
+/* Karty v mřížce: tlačítka v jedné úrovni */
+.dcards .dcard{display:flex;flex-direction:column}
+.dcards .dcard p{flex:1}
+.dcards .dcard .line-link{align-self:flex-start}
 .dark .dcard p{color:rgba(255,255,255,.8)}
 @media (min-width:761px){.dcards .dcard .img{width:100%;aspect-ratio:4/5;max-height:50vh}}
 @media (max-width:960px){.dcards{grid-template-columns:1fr 1fr}}
@@ -1191,3 +1195,16 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 }
 @media (max-width:520px){.info2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.dm-ring{animation:none;opacity:.6}}
+
+/* ===== Rozbalovací menu Destinace (desktop) a podnabídka v mobilním menu ===== */
+.nav-dd{position:relative;display:inline-flex;align-items:center}
+.nav-dd > a::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1.3px solid currentColor;border-bottom:1.3px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .25s cubic-bezier(.23,1,.32,1)}
+.nav-dd::before{content:"";position:absolute;left:-22px;right:-22px;top:100%;height:20px}
+.nav-sub{position:absolute;top:100%;left:-22px;min-width:230px;margin:18px 0 0;padding:10px 0;list-style:none;background:var(--midnight);border:1px solid var(--line-d);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease-out,transform .18s ease-out,visibility .18s;z-index:5}
+.nav-dd:hover .nav-sub,.nav-dd:focus-within .nav-sub{opacity:1;visibility:visible;transform:none}
+.nav-dd:hover > a::after,.nav-dd:focus-within > a::after{transform:translateY(0) rotate(225deg)}
+.nav-sub a{display:block;padding:10px 22px;opacity:.82;color:#fff;box-shadow:none!important}
+.nav-sub a:hover,.nav-sub a:focus-visible{opacity:1;color:var(--brass-light)}
+.menu .menu-sub{display:flex;flex-direction:column;margin:0 0 8px 2px;padding-left:16px;border-left:1px solid var(--line-d)}
+.menu .menu-sub a{font-family:var(--sans);font-weight:400;font-size:17px;line-height:2.1;opacity:.75}
+@media (prefers-reduced-motion:reduce){.nav-sub{transition:opacity .1s}}
