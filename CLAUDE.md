@@ -11,6 +11,7 @@ Statický vícestránkový web (HTML, CSS, JS) bez build kroku. Hostováno na Gi
 - Styl webu popsaný v této sekci má přednost před doporučeními skillů (např. frontend-design, impeccable, ui-ux-pro-max, web-design-guidelines). Když skill radí něco, co je s tímto stylem v rozporu (jiná písma, nové barvy, přechody, stíny, ikonky, výraznější efekty), řídit se tímto souborem. Ze skillů přebírat jen to, co styl nemění: přístupnost, výkon, opravy chyb.
 - Nadpisy, čísla, citace a logo: Nohemi (400 a 500), uložené ve webu v `assets/fonts/` (freeware, soubory neupravovat, licence v `LICENSE-Nohemi.txt`). Text: Hanken Grotesk (400, 500, 600) z Google Fonts.
 - Běžný text odstavců tmavý (`--ink`), šedá (`--stone`) jen pro drobné popisky a doplňky.
+- Drobné texty jen tam, kde přidávají informaci: žádné podnadpisy, které jen opakují nadpis, žádné nadpisky nad kartami.
 - Verzálky s prokladem jen u menu, navigace v rámci stránky, tlačítek a loga. Popisky, role, nadpisky a štítky psát běžně (první velké písmeno), bez prokladu.
 - Barvy jsou jako proměnné v `assets/styles.css` (:root): midnight, ivory, brass. Nové barvy nepřidávat.
 - Prémiový, vzdušný styl: velké fotky, tenké linky, hodně prostoru. Žádné kartičky se stíny, ikonky v kolečkách, barevné přechody ani štítky typu „Nejčastější volba“. Výzvy k akci vždy jako tlačítka (.btn nebo .line-link).
@@ -18,14 +19,15 @@ Statický vícestránkový web (HTML, CSS, JS) bez build kroku. Hostováno na Gi
 - Všechny stránky musí fungovat na mobilu i desktopu.
 - Hero sekce mají tři typy, jiné nevymýšlet:
   1. Úvod: fotka přes celou obrazovku (`.hero.home`).
-  2. Zážitkové stránky (destinace, oblasti, detaily destinací, Pro firmy, Náš příběh): fotka (`.hero.page`), vždy nadpisek, nadpis, jedna věta podtitulku a nejvýš jedno tlačítko.
-  3. Informační stránky (Služby, Jak to funguje, Kontakt, Děkujeme, 404): textová hlavička bez fotky (`.page-head`), nadpisek, nadpis, podtitulek, případně řada odkazů na části stránky.
+  2. Zážitkové stránky (destinace, oblasti, detaily destinací, Plán plaveb, Pro firmy, Náš příběh): fotka (`.hero.page`), nadpis, jedna věta podtitulku a nejvýš jedno tlačítko. Nadpisek jen u detailu destinace, a to jako odkaz zpět na oblast.
+  3. Informační stránky (Služby, Jak to funguje, Kontakt, Děkujeme, 404): textová hlavička bez fotky (`.page-head`), nadpis, podtitulek, případně řada odkazů na části stránky. Bez nadpisku (výjimka 404).
 - Námořní mapa jako pozadí (`.map-bg`, `assets/img/mapa-svetla.svg`, v patičce `mapa-tmava.svg`) používat střídmě: jen Kontakt, úvod Pro firmy a patička. Nepřidávat ji za dlouhé texty.
 - Výjimka: stránka Destinace má „Mapu plaveb“ (`.vmap`, pevnina `assets/img/svet.svg`). Je to obsah, ne pozadí: mapa zůstává na místě a při posouvání se přibližuje k oblastem. Při přidání destinace doplnit i její bod a odkaz do mapy.
 
 ## Struktura
 - Sdílené styly a skript: `assets/styles.css`, `assets/main.js`. Hlavička a patička jsou na každé stránce stejné, při změně upravit všude.
 - Odkazy jsou relativní a vedou na složky (`kapitani/`), ne na `index.html`.
+- Plán plaveb: stránka `plan-plaveb/` (adresa bez roku, každý rok se jen přepíše) a karty na úvodu (`#plan-plaveb`), které na ni vedou.
 - Nová destinace: zkopírovat existující destinaci ve stejné oblasti (např. `destinace/stredomori/turecko/`), pak přidat kartu na stránku oblasti (např. `destinace/stredomori/index.html`), podle potřeby na úvod a do `sitemap.xml`.
 - Staré adresy z původního webu: GitHub Pages neumí přesměrování 301. Jednotlivá stará adresa dostane vlastní složku s přesměrovací stránkou (vzor např. `kapitani/index.html`: canonical, meta refresh a `location.replace`). Celé skupiny adres (např. `/kategorie/*`) se přesměrují skriptem v `404.html`.
 - `.nojekyll` v kořeni nechat, jinak GitHub Pages web prožene Jekyllem.
