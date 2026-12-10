@@ -9,7 +9,7 @@ Statický vícestránkový web (HTML, CSS, JS) bez build kroku. Hostováno na Gi
 
 ## Design
 - Styl webu popsaný v této sekci má přednost před doporučeními skillů (např. frontend-design, impeccable, ui-ux-pro-max, web-design-guidelines). Když skill radí něco, co je s tímto stylem v rozporu (jiná písma, nové barvy, přechody, stíny, ikonky, výraznější efekty), řídit se tímto souborem. Ze skillů přebírat jen to, co styl nemění: přístupnost, výkon, opravy chyb.
-- Nadpisy, čísla, citace a logo: Nohemi (WOFF2 od autora v `assets/fonts/`, řezy 300–800; freeware, soubory neupravovat, licence v `LICENSE-Nohemi.txt`). Váhy: hlavní nadpisy, názvy destinací a velká čísla 700, ostatní nadpisy 600, velké citace a úvodní věty 300. Text: Hanken Grotesk (400, 500, 600) z Google Fonts.
+- Nadpisy, čísla, citace a logo: Nohemi (WOFF2 od autora v `assets/fonts/`, řezy 300–800; freeware, soubory neupravovat, licence v `LICENSE-Nohemi.txt`). Váhy: hlavní nadpisy, názvy destinací a velká čísla 700, ostatní nadpisy 600, velké citace a úvodní věty 300. Logo: „CARIB YACHT“ v Nohemi 400 s prokladem, „SAILING“ v brass-light. Text: Hanken Grotesk (400, 500, 600) z Google Fonts.
 - Běžný text odstavců tmavý (`--ink`), šedá (`--stone`) jen pro drobné popisky a doplňky.
 - Drobné texty jen tam, kde přidávají informaci: žádné podnadpisy, které jen opakují nadpis, žádné nadpisky nad kartami.
 - Verzálky s prokladem jen u menu, navigace v rámci stránky, tlačítek a loga. Popisky, role, nadpisky a štítky psát běžně (první velké písmeno), bez prokladu.
