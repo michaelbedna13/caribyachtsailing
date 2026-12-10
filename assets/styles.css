@@ -17,9 +17,9 @@
   --white:#FFFFFF;
   --ink:#121C25;
   --stone:#50585E;
-  --brass-text:#83663A;
-  --brass:#A98752;
-  --brass-light:#CDB184;
+  --brass-text:#6B5D45;
+  --brass:#9E8C6C;
+  --brass-light:#CFC2A6;
   --line:rgba(18,28,37,.12);
   --line-d:rgba(255,255,255,.14);
   --serif:"Nohemi", "Helvetica Neue", Arial, sans-serif;
@@ -1019,11 +1019,11 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 .field textarea{min-height:140px;resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:#8E969C}
 .field input:hover,.field textarea:hover{border-color:#9AA2A8}
-.field input:focus,.field textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(169,135,82,.28)}
+.field input:focus,.field textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(158,140,108,.28)}
 .field input:user-invalid{border-color:#B3261E}
 .field select{width:100%;font:400 17px/1.4 var(--sans);color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23121C25' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 16px center/12px 8px;border:1px solid #C9CFD4;border-radius:2px;padding:15px 44px 15px 16px;-webkit-appearance:none;appearance:none;cursor:pointer;transition:border-color .25s,box-shadow .25s}
 .field select:hover{border-color:#9AA2A8}
-.field select:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(169,135,82,.28)}
+.field select:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(158,140,108,.28)}
 .form-card .submit{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:8px}
 .form-card .note{font-size:14px;color:var(--stone);max-width:360px;line-height:1.5}
 .btn-solid{background:var(--midnight);border-color:var(--midnight);color:#fff;padding:20px 40px}
