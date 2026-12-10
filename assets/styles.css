@@ -408,11 +408,21 @@ a,button,summary,label{touch-action:manipulation}
 @media (max-width:860px){.points{grid-template-columns:1fr}}
 
 /* Trasa jako linka se zastávkami */
-.route{display:flex;flex-wrap:wrap;gap:0;counter-reset:r;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.route li{flex:1 1 150px;counter-increment:r;padding:28px 20px 28px 0;position:relative;font-family:var(--serif);font-size:clamp(22px,2vw,28px);line-height:1.2}
-.route li::before{content:counter(r, decimal-leading-zero);display:block;margin-bottom:12px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.2em;color:var(--brass-text)}
-.route li + li{padding-left:20px;border-left:1px solid var(--line)}
-@media (max-width:700px){.route{display:grid;grid-template-columns:1fr 1fr}.route li,.route li + li{padding:22px 16px 22px 0;border-left:0;border-bottom:1px solid var(--line)}.route li:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}}
+/* Trasa plavby (Návětrné ostrovy): vodorovná čára s bójkami jako u zastávek, první a poslední plná */
+.route{display:flex;margin:0;padding:0;list-style:none}
+.route li{flex:1 1 0;position:relative;padding-top:34px;font-family:var(--serif);font-weight:600;font-size:clamp(20px,1.8vw,26px);line-height:1.2}
+.route li::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;border:2px solid var(--brass);background:var(--ivory);box-sizing:border-box;z-index:1}
+.route li:first-child::before,.route li:last-child::before{background:var(--brass)}
+.route li::after{content:"";position:absolute;left:14px;right:0;top:6px;border-top:2px dashed var(--brass-light)}
+.route li:last-child::after{display:none}
+.route li:last-child{flex:0 0 auto}
+@media (max-width:760px){
+  .route{flex-direction:column}
+  .route li{padding:0 0 26px 40px}
+  .route li:last-child{padding-bottom:0}
+  .route li::before{top:.3em;left:6px}
+  .route li::after{left:12px;right:auto;top:calc(.3em + 14px);bottom:-.3em;border-top:0;border-left:2px dashed var(--brass-light)}
+}
 
 /* Drobečková navigace */
 .crumbwrap{border-bottom:1px solid var(--line)}
