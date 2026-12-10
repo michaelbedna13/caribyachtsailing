@@ -1148,3 +1148,43 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
   .quotes.featured blockquote{margin-bottom:20px}
   .quotes.featured li:first-child .q-sail,.q-sail{width:120px;height:120px;right:-18px;bottom:-22px}
 }
+
+/* ===== Detail destinace: úvod s mapkou, místa s fotkami, praktické informace ===== */
+.dest-intro{padding-top:clamp(28px,4vh,44px)}
+.dest-intro .crumbs{padding:0 0 clamp(28px,4vh,44px);border:0}
+.di-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:start}
+.di-text h2{font-size:clamp(30px,min(3.3vw,5.6vh),50px)}
+.di-text .body p{margin-top:18px;max-width:600px}
+.di-text .body p:first-child{font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.7vw,24px);line-height:1.45;margin-top:24px}
+.di-card{background:var(--ivory);border:1px solid var(--line)}
+.dm-map{display:block;width:100%;aspect-ratio:4/3;background:var(--white);border-bottom:1px solid var(--line)}
+.dm-grat{fill:none;stroke:var(--line);stroke-width:.25}
+.dm-land{fill:var(--brass-light);fill-opacity:.38;stroke:var(--brass);stroke-opacity:.7;stroke-width:.3;stroke-linejoin:round}
+.dm-pin{fill:var(--midnight);stroke:var(--white);stroke-width:.8}
+.dm-ring{fill:none;stroke:var(--brass);stroke-width:.7;transform-box:fill-box;transform-origin:center;animation:dm-pulse 2.6s cubic-bezier(.23,1,.32,1) infinite}
+@keyframes dm-pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.di-facts{margin:0;padding:6px 24px 10px}
+.di-facts div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.di-facts div:last-child{border-bottom:0}
+.di-facts dt{color:var(--stone);font-size:15px}
+.di-facts dd{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(17px,1.35vw,20px);text-align:right}
+.highlights{margin:0;padding:0;list-style:none;display:grid;gap:clamp(40px,7vh,88px)}
+.hl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.hl.rev .hl-img{order:2}
+.hl-img{aspect-ratio:3/2;overflow:hidden}
+.hl-img img{width:100%;height:100%;object-fit:cover}
+.hl-text h3{font-size:clamp(28px,2.6vw,40px);font-weight:700}
+.hl-text p{margin-top:14px;max-width:440px;font-size:clamp(17px,1.25vw,19px)}
+.info2{margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,80px);border-bottom:1px solid var(--line)}
+.info2 div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.info2 dt{color:var(--stone);font-size:15px;padding-top:2px}
+.info2 dd{margin:0;font-size:16px;line-height:1.6}
+@media (max-width:900px){
+  .di-grid{grid-template-columns:1fr}
+  .di-card{max-width:520px}
+  .hl,.hl.rev{grid-template-columns:1fr;gap:20px}
+  .hl.rev .hl-img{order:0}
+  .info2{grid-template-columns:1fr}
+}
+@media (max-width:520px){.info2 div{grid-template-columns:1fr;gap:4px}}
+@media (prefers-reduced-motion:reduce){.dm-ring{animation:none;opacity:.6}}
