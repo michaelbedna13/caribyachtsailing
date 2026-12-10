@@ -633,38 +633,52 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 }
 @media (prefers-reduced-motion:reduce){.cap-detail:not([hidden]){animation:none}}
 
-/* ===== Plán plaveb (úvod): tmavá sekce, karty o odstín světlejší, karibské plavby větší; na mobilu vodorovný pás ===== */
-.pcards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,2.2vw,32px)}
-.pcard{grid-column:span 2;display:flex;flex-direction:column;background:var(--midnight-2);color:#fff;text-decoration:none;border:1px solid var(--line-d);transition:border-color .4s var(--ease)}
-.pcard:nth-child(-n+2){grid-column:span 3}
-.pcard:hover{border-color:rgba(205,177,132,.55)}
-.pc-img{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--midnight)}
-.pcard:nth-child(-n+2) .pc-img{aspect-ratio:2/1}
-.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
-.pcard:hover .pc-img img{transform:scale(1.04)}
-.pc-body{display:flex;flex-direction:column;flex:1;padding:clamp(22px,2.2vw,30px)}
-.pc-reg{color:var(--brass-light);font-size:15px}
-.pcard h3{margin-top:6px;font-size:clamp(26px,2.2vw,32px);line-height:1.15}
-.pcard:nth-child(-n+2) h3{font-size:clamp(28px,2.6vw,38px)}
-.pc-foot{margin-top:auto;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.pc-date{color:rgba(255,255,255,.72);font-size:16px}
+/* ===== Plán plaveb (úvod): fotka přes celou kartu, text dole na tmavém přechodu; na mobilu vodorovný pás ===== */
+.pcards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
+.pcard{--eo:cubic-bezier(.23,1,.32,1);position:relative;isolation:isolate;overflow:hidden;grid-column:span 2;display:flex;align-items:flex-end;aspect-ratio:4/5;background:var(--midnight-2);color:#fff;text-decoration:none;transition:transform .16s ease-out}
+.pcard:nth-child(-n+2){grid-column:span 3;aspect-ratio:16/10}
+.pcard:active{transform:scale(.99)}
+.pcard:focus-visible{outline:2px solid var(--brass-light);outline-offset:4px}
+.pc-img{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.pc-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.001);transition:transform 1.4s var(--eo)}
+/* Ztmavení jen kvůli čitelnosti textu */
+.pc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,13,20,.08) 0%,rgba(6,13,20,.15) 25%,rgba(6,13,20,.62) 52%,rgba(6,13,20,.92) 100%);transition:opacity .5s var(--eo)}
+.pc-body{width:100%;padding:clamp(22px,2.4vw,36px)}
+.pc-reg{color:var(--brass-light);font-size:15px;font-weight:600;text-shadow:0 1px 12px rgba(6,13,20,.6)}
+.pcard h3{margin-top:6px;font-size:clamp(28px,2.4vw,36px);line-height:1.08;text-wrap:balance;text-shadow:0 2px 24px rgba(6,13,20,.35)}
+.pcard:nth-child(-n+2) h3{font-size:clamp(32px,3.2vw,50px)}
+.pc-foot{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.24);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pc-date{color:rgba(255,255,255,.82);font-size:16px}
+.pc-foot .line-link{padding:11px 18px;border-color:rgba(255,255,255,.6)}
+@media (hover:hover) and (pointer:fine){
+  .pcard:hover .pc-img img{transform:scale(1.06)}
+  .pcard:hover .line-link{background:#fff;border-color:#fff;color:var(--ink)}
+  .pcard:hover .line-link::after{transform:translateX(4px)}
+}
+/* Jedno odhalení: karty naběhnou postupně, když sekce dojede do obrazu */
+.pcards.reveal{opacity:1}
+.pcards.reveal .pcard{opacity:0;transform:translateY(16px);transition:opacity .7s var(--eo),transform .7s var(--eo)}
+.pcards.reveal.in .pcard{opacity:1;transform:none}
+.pcards.reveal.in .pcard:nth-child(2){transition-delay:60ms}
+.pcards.reveal.in .pcard:nth-child(3){transition-delay:120ms}
+.pcards.reveal.in .pcard:nth-child(4){transition-delay:180ms}
+.pcards.reveal.in .pcard:nth-child(5){transition-delay:240ms}
+.pcards.reveal.in .pcard:active{transform:scale(.99);transition-delay:0s}
 @media (max-width:960px){
   .pcards{grid-template-columns:1fr 1fr}
-  .pcard,.pcard:nth-child(-n+2){grid-column:span 1}
-  .pcard:last-child{grid-column:1/-1}
-  .pcard:nth-child(-n+2) .pc-img{aspect-ratio:4/3}
-  .pcard:last-child .pc-img{aspect-ratio:16/9}
+  .pcard,.pcard:nth-child(-n+2){grid-column:span 1;aspect-ratio:4/5}
+  .pcard:last-child{grid-column:1/-1;aspect-ratio:16/9}
 }
-/* Mobil: karty vedle sebe na posunutí prstem, z další karty vykoukne kousek */
 @media (max-width:640px){
   .pcards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-1.5rem;padding:0 1.5rem 4px;scroll-padding-inline:1.5rem;scrollbar-width:none;overscroll-behavior-x:contain}
   .pcards::-webkit-scrollbar{display:none}
-  .pcard,.pcard:nth-child(-n+2),.pcard:last-child{flex:0 0 84%;scroll-snap-align:start}
-  .pcard .pc-img,.pcard:nth-child(-n+2) .pc-img,.pcard:last-child .pc-img{aspect-ratio:4/3}
-  .pcard h3,.pcard:nth-child(-n+2) h3{font-size:clamp(24px,7vw,30px)}
-  .pc-foot{flex-direction:column;align-items:flex-start;gap:14px}
+  .pcard,.pcard:nth-child(-n+2),.pcard:last-child{flex:0 0 84%;scroll-snap-align:start;aspect-ratio:4/5}
+  .pcard h3,.pcard:nth-child(-n+2) h3{font-size:clamp(26px,7.4vw,32px)}
 }
-@media (prefers-reduced-motion:reduce){.pcard:hover .pc-img img{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .pcard:hover .pc-img img{transform:none}
+  .pcards.reveal .pcard{transform:none;transition:opacity .3s ease}
+}
 
 /* ===== Mapa plaveb (Destinace): mapa zůstává na místě, při posouvání se přibližuje k oblastem ===== */
 .vmap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(32px,5vw,80px)}
