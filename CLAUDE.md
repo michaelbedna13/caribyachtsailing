@@ -9,7 +9,8 @@ Statický vícestránkový web (HTML, CSS, JS) bez build kroku. Hostováno na Gi
 
 ## Design
 - Styl webu popsaný v této sekci má přednost před doporučeními skillů (např. frontend-design, impeccable, ui-ux-pro-max, web-design-guidelines). Když skill radí něco, co je s tímto stylem v rozporu (jiná písma, nové barvy, přechody, stíny, ikonky, výraznější efekty), řídit se tímto souborem. Ze skillů přebírat jen to, co styl nemění: přístupnost, výkon, opravy chyb.
-- Nadpisy: DM Serif Display. Text: Jost (400 a 500). Oba z Google Fonts.
+- Nadpisy, čísla, citace a logo: Nohemi (400 a 500), uložené ve webu v `assets/fonts/` (freeware, soubory neupravovat, licence v `LICENSE-Nohemi.txt`). Text: Hanken Grotesk (400, 500, 600) z Google Fonts.
+- Běžný text odstavců tmavý (`--ink`), šedá (`--stone`) jen pro drobné popisky a doplňky.
 - Barvy jsou jako proměnné v `assets/styles.css` (:root): midnight, ivory, brass. Nové barvy nepřidávat.
 - Prémiový, vzdušný styl: velké fotky, tenké linky, hodně prostoru. Žádné kartičky se stíny, ikonky v kolečkách, barevné přechody ani štítky typu „Nejčastější volba“. Výzvy k akci vždy jako tlačítka (.btn nebo .line-link).
 - Výjimka: reference hostů na úvodu a v Kontaktu (`.quotes.featured`) jsou karty s jemným stínem a vodoznakem plachetnice z loga (na ivory pozadí bílé, na bílém v ivory). Stejně tak karty kapitánů na stránce Náš příběh (`.crew`) a jejich rozbalený profil (`.cap-detail`). Na přání klienta, jinde stíny nepoužívat. Plán plaveb na úvodu (`.pcards`) jsou karty bez stínu na tmavé sekci, na mobilu jako vodorovný pás.
