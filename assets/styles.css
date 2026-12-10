@@ -617,21 +617,21 @@ a,button,summary,label{touch-action:manipulation}
 }
 @media (prefers-reduced-motion:reduce){.cap-detail:not([hidden]){animation:none}}
 
-/* ===== Plán plaveb (úvod): karty s fotkou, karibské plavby větší v prvním řádku ===== */
+/* ===== Plán plaveb (úvod): tmavá sekce, karty o odstín světlejší, karibské plavby větší; na mobilu vodorovný pás ===== */
 .pcards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,2.2vw,32px)}
-.pcard{grid-column:span 2;display:flex;flex-direction:column;background:var(--white);color:inherit;text-decoration:none;box-shadow:0 1px 2px rgba(11,22,33,.05),0 18px 40px -20px rgba(11,22,33,.22);transition:box-shadow .4s var(--ease)}
+.pcard{grid-column:span 2;display:flex;flex-direction:column;background:var(--midnight-2);color:#fff;text-decoration:none;border:1px solid var(--line-d);transition:border-color .4s var(--ease)}
 .pcard:nth-child(-n+2){grid-column:span 3}
-.pcard:hover{box-shadow:0 1px 2px rgba(11,22,33,.06),0 26px 50px -22px rgba(11,22,33,.3)}
+.pcard:hover{border-color:rgba(205,177,132,.55)}
 .pc-img{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--midnight)}
 .pcard:nth-child(-n+2) .pc-img{aspect-ratio:2/1}
 .pc-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
 .pcard:hover .pc-img img{transform:scale(1.04)}
 .pc-body{display:flex;flex-direction:column;flex:1;padding:clamp(22px,2.2vw,30px)}
-.pc-reg{color:var(--brass-text);font-size:15px}
+.pc-reg{color:var(--brass-light);font-size:15px}
 .pcard h3{margin-top:6px;font-size:clamp(26px,2.2vw,32px);line-height:1.15}
 .pcard:nth-child(-n+2) h3{font-size:clamp(28px,2.6vw,38px)}
 .pc-foot{margin-top:auto;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.pc-date{color:var(--stone);font-size:16px}
+.pc-date{color:rgba(255,255,255,.72);font-size:16px}
 @media (max-width:960px){
   .pcards{grid-template-columns:1fr 1fr}
   .pcard,.pcard:nth-child(-n+2){grid-column:span 1}
@@ -639,9 +639,14 @@ a,button,summary,label{touch-action:manipulation}
   .pcard:nth-child(-n+2) .pc-img{aspect-ratio:4/3}
   .pcard:last-child .pc-img{aspect-ratio:16/9}
 }
-@media (max-width:600px){
-  .pcards{grid-template-columns:1fr;gap:20px}
-  .pcard .pc-img,.pcard:last-child .pc-img{aspect-ratio:16/10}
+/* Mobil: karty vedle sebe na posunutí prstem, z další karty vykoukne kousek */
+@media (max-width:640px){
+  .pcards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-1.5rem;padding:0 1.5rem 4px;scroll-padding-inline:1.5rem;scrollbar-width:none;overscroll-behavior-x:contain}
+  .pcards::-webkit-scrollbar{display:none}
+  .pcard,.pcard:nth-child(-n+2),.pcard:last-child{flex:0 0 84%;scroll-snap-align:start}
+  .pcard .pc-img,.pcard:nth-child(-n+2) .pc-img,.pcard:last-child .pc-img{aspect-ratio:4/3}
+  .pcard h3,.pcard:nth-child(-n+2) h3{font-size:clamp(24px,7vw,30px)}
+  .pc-foot{flex-direction:column;align-items:flex-start;gap:14px}
 }
 @media (prefers-reduced-motion:reduce){.pcard:hover .pc-img img{transform:none}}
 
