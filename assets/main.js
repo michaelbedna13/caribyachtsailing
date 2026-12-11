@@ -452,14 +452,36 @@ document.querySelectorAll('.menu-dd').forEach(function(b){
   b.addEventListener('click',function(e){ e.stopPropagation(); var on=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',on); b.setAttribute('aria-label',on?'Skrýt oblasti':'Zobrazit oblasti'); sub.hidden=!on; });
 });
 
-// Služby: odkaz na konkrétní službu (#pronajem-lodi) ji rovnou rozbalí
+// Služby: záložky skupin. Bez JS jsou vidět všechny skupiny pod sebou.
 (function(){
-  if(!document.querySelector('details.svc')) return;
-  function openHash(){
-    var id=decodeURIComponent(location.hash.slice(1)); if(!id) return;
-    var el=document.getElementById(id);
-    if(el&&el.tagName==='DETAILS'&&!el.open){ el.open=true; el.scrollIntoView({block:'start'}); }
+  var list=document.querySelector('.svc-tabs'); if(!list) return;
+  var tabs=[].slice.call(list.querySelectorAll('[role=tab]'));
+  var panels=tabs.map(function(t){ return document.getElementById(t.getAttribute('aria-controls')); });
+  document.querySelector('.svc-tabs-sec').classList.add('svc-tabs-on');
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.2}):null;
+  function show(i,focus,first){
+    tabs.forEach(function(t,k){
+      var on=k===i; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1;
+      panels[k].hidden=!on; panels[k].classList.toggle('show',on);
+      var d=panels[k].querySelector('.svc-draw');
+      if(d){ d.classList.remove('in'); if(on){ if(first&&io) io.observe(d); else { void d.offsetWidth; d.classList.add('in'); } } }
+    });
+    if(focus) tabs[i].focus();
   }
-  openHash();
-  window.addEventListener('hashchange',openHash);
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(e){ e.preventDefault(); show(i); history.replaceState(null,'','#'+panels[i].id); });
+    t.addEventListener('keydown',function(e){
+      var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!k) return;
+      e.preventDefault(); show((i+k+tabs.length)%tabs.length,true);
+    });
+  });
+  // Odkaz na skupinu nebo konkrétní službu (#pronajem-lodi) otevře správnou záložku
+  function fromHash(scroll,first){
+    var id=decodeURIComponent(location.hash.slice(1)), el=id&&document.getElementById(id);
+    var p=el&&(el.closest?el.closest('.svc-panel'):null), i=panels.indexOf(p);
+    show(i<0?0:i,false,first);
+    if(scroll&&el&&i>=0) (el===p?list:el).scrollIntoView({block:'start'});
+  }
+  fromHash(true,true);
+  window.addEventListener('hashchange',function(){ fromHash(true); });
 })();

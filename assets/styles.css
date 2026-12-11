@@ -881,48 +881,46 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:520px){.svc-grid{grid-template-columns:1fr}}
 
 /* Skupina služeb: velká fotka zůstává stát, vedle ní seznam; skupiny se střídají stranami */
-/* Služby: přehled nahoře, skupiny s výkresem a rozbalovacími řádky */
-.svc-ov{padding-block:clamp(48px,7vh,80px)}
-.svc-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,72px)}
-.svc-index h2{font-size:clamp(24px,2vw,30px);font-weight:600}
-.svc-index h2 a{text-decoration:none;color:inherit}
-.svc-index ul{margin:18px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
-.svc-index li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500;transition:color .2s}
-.svc-index li a::after{content:"";flex:none;width:18px;height:9px;background:currentColor;opacity:.35;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M0 5h20M16 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M0 5h20M16 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat center/contain;transition:opacity .2s,transform .3s var(--ease)}
-@media (hover:hover){.svc-index li a:hover{color:var(--brass-text)}.svc-index li a:hover::after{opacity:1;transform:translateX(4px)}}
-.svc-group{display:grid;grid-template-columns:4fr 6fr;gap:clamp(40px,6vw,104px);align-items:start}
+/* Služby: tři skupiny jako záložky, ve skupině výkres a služby s celým textem */
+.svc-tabs{scroll-margin-top:110px;display:flex;gap:clamp(28px,4vw,64px);border-bottom:1px solid var(--line);margin-bottom:clamp(40px,6vh,64px);overflow-x:auto;scrollbar-width:none}
+.svc-tabs::-webkit-scrollbar{display:none}
+.svc-tab{flex:none;position:relative;padding:0 0 18px;font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.6vw,40px);line-height:1.1;letter-spacing:-.01em;color:var(--stone);text-decoration:none;transition:color .25s}
+.svc-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--brass);transform:scaleX(0);transform-origin:left center;transition:transform .5s var(--ease)}
+.svc-tab[aria-selected="true"]{color:var(--ink)}
+.svc-tab[aria-selected="true"]::after{transform:scaleX(1)}
+@media (hover:hover){.svc-tab:hover{color:var(--ink)}}
+.svc-tab:focus-visible{outline-offset:6px}
+.svc-panel{display:grid;grid-template-columns:4fr 6fr;gap:clamp(40px,6vw,104px);align-items:start;scroll-margin-top:110px}
+.svc-panel + .svc-panel{margin-top:clamp(64px,10vh,120px)}
+.svc-tabs-on .svc-panel + .svc-panel{margin-top:0}
+.svc-panel[hidden]{display:none}
+.svc-panel.show .svc-items{animation:svcin .5s var(--ease) both}
+@keyframes svcin{from{opacity:0;transform:translateY(10px)}}
 .svc-img{aspect-ratio:4/5;max-height:min(70vh,620px)}
-.svc-head{padding-bottom:clamp(20px,3vh,32px)}
-.svc-sec{scroll-margin-top:60px}
-.svc{display:block;border-top:1px solid var(--line);scroll-margin-top:100px}
-.svc-acc{border-bottom:1px solid var(--line)}
-.svc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;padding:24px 0}
-.svc summary::-webkit-details-marker{display:none}
-.svc[open] summary{padding-bottom:14px}
-.svc h3{font-size:clamp(22px,1.9vw,28px)}
-.svc .svc-lead{grid-column:1;display:block;margin-top:6px;color:var(--ink);max-width:620px}
-.svc .pm{grid-column:2;grid-row:1;position:relative;width:18px;height:18px}
-.svc .pm::before,.svc .pm::after{content:"";position:absolute;left:0;top:50%;width:18px;height:1px;background:var(--ink);transition:transform .4s var(--ease)}
-.svc .pm::after{transform:rotate(90deg)}
-.svc[open] .pm::after{transform:rotate(0)}
-@media (hover:hover){.svc summary:hover h3{color:var(--brass-text)}}
-.svc .body{padding:0 42px 28px 0;max-width:662px}
+.svc-items{border-bottom:1px solid var(--line)}
+.svc{padding:clamp(24px,3.6vh,36px) 0;border-top:1px solid var(--line);scroll-margin-top:110px}
+.svc:first-child{border-top:0;padding-top:0}
+.svc h3{font-size:clamp(24px,2vw,30px)}
+.svc .body{margin-top:12px;max-width:640px}
 .svc .body p{color:var(--ink)}
-.svc .body p + p{margin-top:16px}
-.svc-static{padding:24px 0}
-.svc-docs{margin:16px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.svc .body p + p{margin-top:14px}
+.svc-docs{margin:14px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
 .svc-docs li{padding:10px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink)}
-.svc-list .svc-cta{margin-top:clamp(28px,4vh,40px)}
+.svc-items .svc-cta{padding:clamp(24px,3.6vh,36px) 0;border-top:1px solid var(--line)}
 /* Výkresy na Službách: kratší dokreslení než na Jak to funguje */
-.svc-group .svc-draw.in .dw-step path{animation:dwdraw 1s var(--ease) var(--d,0s) forwards}
-.svc-group .svc-draw.in .dw-step .dw-sail{animation:dwdraw 1s var(--ease) var(--d,0s) forwards,dwfill .8s var(--ease) calc(var(--d,0s) + .6s) forwards}
-.svc-group .dw-note{transition:opacity .6s var(--ease) 1s}
+.svc-panel .svc-draw.in .dw-step path{animation:dwdraw 1s var(--ease) var(--d,0s) forwards}
+.svc-panel .svc-draw.in .dw-step .dw-sail{animation:dwdraw 1s var(--ease) var(--d,0s) forwards,dwfill .8s var(--ease) calc(var(--d,0s) + .6s) forwards}
+.svc-panel .dw-note{transition:opacity .6s var(--ease) 1s}
+@media (prefers-reduced-motion:reduce){.svc-panel.show .svc-items{animation:none}}
 @media (max-width:900px){
-  .svc-index{grid-template-columns:1fr;gap:36px}
-  .svc-group{grid-template-columns:1fr;gap:32px}
+  .svc-panel{grid-template-columns:1fr;gap:28px}
   .svc-img{aspect-ratio:auto;max-height:none}
-  .svc .body{padding-right:0}
-  .svc-group .svc-draw svg{max-height:40vh}
+  .svc-panel .svc-draw svg{max-height:38vh}
+  .svc-tabs{margin-inline:-1.5rem;padding-inline:1.5rem;gap:28px}
+}
+@media (max-width:480px){
+  .svc-tabs{gap:20px}
+  .svc-tab{font-size:21px}
 }
 
 /* Lodní výkres místo fotky: tenké linky, při zobrazení se jednou dokreslí */
