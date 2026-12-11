@@ -184,7 +184,7 @@ a,button,summary,label{touch-action:manipulation}
 @media (max-width:760px){.sec-head{margin-bottom:32px}}
 
 /* Velikost nadpisů sekcí, řídí se i výškou okna */
-.sec-head h2,.split h2,.ai-body h2,.cols h2,.faq-grid h2,.contact-info h2,.svc-head h2{font-size:clamp(30px,min(3.3vw,5.6vh),50px)}
+.sec-head h2,.split h2,.ai-body h2,.cols h2,.faq-grid h2,.contact-info h2,.svc-head h2,.regata-head h2{font-size:clamp(30px,min(3.3vw,5.6vh),50px)}
 
 /* Úvodní výrok (Pro firmy) */
 .intro{text-align:center}
@@ -320,19 +320,33 @@ a,button,summary,label{touch-action:manipulation}
 .dark .process p{color:rgba(255,255,255,.8)}
 /* Ukázkový program: tři sloupce jen na desktopu */
 .process.p3{grid-template-columns:repeat(3,1fr);row-gap:56px}
-/* Program bez číslování (Pro firmy) a seznam pod ním */
-.process.plain li::before{content:none}
-.regata-care{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,4vw,64px);margin-top:clamp(64px,9vh,104px)}
-.regata-care h3{font-size:clamp(24px,2.2vw,32px)}
-.regata-care .ticks{margin-top:0}
-@media (max-width:760px){.regata-care{grid-template-columns:1fr;gap:12px}}
+/* Pro firmy: program regaty jako trasa s body, vlevo nadpis a co zařídíme */
+.regata{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr;grid-template-areas:"head list" "care list";column-gap:clamp(48px,8vw,128px);align-items:start}
+.regata-head{grid-area:head}
+.regata-head .lead{margin-top:26px;color:var(--ink);max-width:440px}
+.itinerary{grid-area:list;padding-left:48px;padding-top:6px}
+.itinerary li{position:relative;padding-bottom:clamp(30px,4.5vh,44px)}
+.itinerary li:last-child{padding-bottom:0}
+.itinerary li::before{content:"";position:absolute;left:-48px;top:7px;width:15px;height:15px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--brass);background:var(--ivory)}
+.itinerary li:not(:last-child)::after{content:"";position:absolute;left:-41px;top:28px;bottom:6px;border-left:1px dashed var(--brass)}
+.itinerary li.peak::before{background:var(--brass)}
+.itinerary h3{font-family:var(--serif);font-weight:600;font-size:clamp(22px,1.9vw,28px);line-height:1.2;letter-spacing:0}
+.itinerary p{margin-top:8px;color:var(--ink);max-width:520px}
+.regata-care{grid-area:care;margin-top:clamp(48px,7vh,72px)}
+.regata-care h3{font-size:clamp(22px,1.9vw,28px)}
+.regata-care .ticks{margin-top:18px;max-width:440px}
+@media (max-width:900px){
+  .regata{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"head" "list" "care"}
+  .itinerary{margin-top:48px;padding-left:38px}
+  .itinerary li::before{left:-38px}
+  .itinerary li:not(:last-child)::after{left:-31px}
+}
 @media (max-width:900px){.process{grid-template-columns:1fr 1fr}.process.p3{grid-template-columns:1fr 1fr;row-gap:40px}}
 @media (max-width:760px){.process{gap:28px}}
 @media (max-width:560px){
   .process,.process.p3{grid-template-columns:1fr;gap:0}
   .process li{display:grid;grid-template-columns:52px 1fr;column-gap:12px;padding:22px 0}
   .process li::before{grid-row:span 2;margin:0;font-size:30px}
-  .process.plain li{display:block}
   .process h4,.process h3{font-size:15px;letter-spacing:0;line-height:1.5}
   .process p{margin-top:6px}
 }
