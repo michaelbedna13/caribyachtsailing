@@ -320,12 +320,19 @@ a,button,summary,label{touch-action:manipulation}
 .dark .process p{color:rgba(255,255,255,.8)}
 /* Ukázkový program: tři sloupce jen na desktopu */
 .process.p3{grid-template-columns:repeat(3,1fr);row-gap:56px}
+/* Program bez číslování (Pro firmy) a seznam pod ním */
+.process.plain li::before{content:none}
+.regata-care{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,4vw,64px);margin-top:clamp(64px,9vh,104px)}
+.regata-care h3{font-size:clamp(24px,2.2vw,32px)}
+.regata-care .ticks{margin-top:0}
+@media (max-width:760px){.regata-care{grid-template-columns:1fr;gap:12px}}
 @media (max-width:900px){.process{grid-template-columns:1fr 1fr}.process.p3{grid-template-columns:1fr 1fr;row-gap:40px}}
 @media (max-width:760px){.process{gap:28px}}
 @media (max-width:560px){
   .process,.process.p3{grid-template-columns:1fr;gap:0}
   .process li{display:grid;grid-template-columns:52px 1fr;column-gap:12px;padding:22px 0}
   .process li::before{grid-row:span 2;margin:0;font-size:30px}
+  .process.plain li{display:block}
   .process h4,.process h3{font-size:15px;letter-spacing:0;line-height:1.5}
   .process p{margin-top:6px}
 }
@@ -824,6 +831,10 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 .fcard p{margin-top:12px;color:var(--ink);max-width:540px}
 @media (min-width:761px){.fcard .img{width:100%;max-height:42vh}}
 @media (max-width:760px){.fcards{grid-template-columns:1fr;gap:48px}}
+.fcards.f3{grid-template-columns:repeat(3,1fr)}
+.fcards.f3 h3{font-size:clamp(26px,2.2vw,34px)}
+@media (min-width:761px){.fcards.f3 .fcard .img{aspect-ratio:4/5;max-height:none}}
+@media (max-width:900px){.fcards.f3{grid-template-columns:1fr;gap:48px}.fcards.f3 .fcard .img{aspect-ratio:16/10}}
 
 /* Plavební mapa Kam s týmem: loď pluje po trase podle scrollování */
 .voyage-map{position:relative;margin-top:clamp(40px,5vw,64px);color:var(--brass-light)}
@@ -838,17 +849,22 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 .vm-stop.on .vm-dot{fill:var(--brass-light);stroke:var(--brass-light)}
 .vm-label{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;fill:rgba(255,255,255,.55);transition:fill .4s}
 .vm-stop.on .vm-label{fill:#fff}
+.vm-hit{fill:transparent}
+a.vm-stop{cursor:pointer}
+a.vm-stop:hover .vm-label{fill:var(--brass-light)}
+a.vm-stop:hover .vm-dot{stroke:var(--brass-light)}
 .vm-boat{color:#fff}
 .st-svg .vm-boat{color:var(--ink)}
 .vm-bob{animation:vmbob 2.8s ease-in-out infinite}
 @keyframes vmbob{50%{transform:translateY(-3px) rotate(-2deg)}}
 /* Na desktopu se sekce přišpendlí a celá se vejde do okna */
 @media (min-width:761px){
-  .voyage{height:240vh}
+  .voyage{height:175vh}
   .voyage > .wrap{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(80px,12vh,110px) 0 clamp(24px,4vh,48px)}
   .voyage .sec-head{margin-bottom:0}
   .voyage .voyage-map{margin-top:clamp(16px,3vh,40px)}
-  .voyage .vm-h{max-height:40vh}
+  .voyage .vm-h{max-height:52vh}
+  .voyage .vm-label{font-size:15px}
 }
 @media (max-width:760px){.voyage .vm-h{display:none}.voyage .vm-v{display:block;max-width:300px}.vm-label{font-size:15px}}
 

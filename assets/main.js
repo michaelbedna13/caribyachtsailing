@@ -133,7 +133,10 @@ document.querySelectorAll('[data-voyage]').forEach(function(box){
     g.innerHTML=''; var stops=[];
     names.forEach(function(nm,i){
       var f=.05+.9*i/(names.length-1), pt=route.getPointAtLength(L*f);
-      var st=document.createElementNS(NS,'g'); st.setAttribute('class','vm-stop');
+      var parts=nm.split('@'); nm=parts[0];
+      var st=document.createElementNS(NS,parts[1]?'a':'g'); st.setAttribute('class','vm-stop');
+      if(parts[1]){ st.setAttribute('href',parts[1]); st.setAttribute('tabindex','-1'); }
+      if(parts[1]){ var hit=document.createElementNS(NS,'circle'); hit.setAttribute('class','vm-hit'); hit.setAttribute('cx',pt.x); hit.setAttribute('cy',i%2||vertical?pt.y+12:pt.y-12); hit.setAttribute('r',vertical?0:38); st.appendChild(hit); }
       var c=document.createElementNS(NS,'circle'); c.setAttribute('class','vm-dot'); c.setAttribute('cx',pt.x); c.setAttribute('cy',pt.y); c.setAttribute('r',6);
       var t=document.createElementNS(NS,'text'); t.setAttribute('class','vm-label'); t.textContent=nm;
       if(vertical){ t.setAttribute('x',pt.x+26); t.setAttribute('y',pt.y+5); }
