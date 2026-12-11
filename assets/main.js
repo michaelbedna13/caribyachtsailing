@@ -451,3 +451,15 @@ document.querySelectorAll('.menu-dd').forEach(function(b){
   var sub=document.getElementById(b.getAttribute('aria-controls'));
   b.addEventListener('click',function(e){ e.stopPropagation(); var on=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',on); b.setAttribute('aria-label',on?'Skrýt oblasti':'Zobrazit oblasti'); sub.hidden=!on; });
 });
+
+// Služby: odkaz na konkrétní službu (#pronajem-lodi) ji rovnou rozbalí
+(function(){
+  if(!document.querySelector('details.svc')) return;
+  function openHash(){
+    var id=decodeURIComponent(location.hash.slice(1)); if(!id) return;
+    var el=document.getElementById(id);
+    if(el&&el.tagName==='DETAILS'&&!el.open){ el.open=true; el.scrollIntoView({block:'start'}); }
+  }
+  openHash();
+  window.addEventListener('hashchange',openHash);
+})();

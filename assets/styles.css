@@ -881,26 +881,48 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:520px){.svc-grid{grid-template-columns:1fr}}
 
 /* Skupina služeb: velká fotka zůstává stát, vedle ní seznam; skupiny se střídají stranami */
-.svc-group{display:grid;grid-template-columns:5fr 6fr;gap:clamp(48px,7vw,120px);align-items:start}
-.svc-group.rev{grid-template-columns:6fr 5fr}
-.svc-group.rev .svc-img{order:2}
-.svc-img{position:sticky;top:110px;aspect-ratio:4/5;max-height:calc(100vh - 150px);overflow:hidden}
-.svc-img img{width:100%;height:100%;object-fit:cover}
-.svc-head{padding-bottom:clamp(24px,3.4vh,36px)}
-.svc{display:block;padding:clamp(26px,4vh,40px) 0;border-top:1px solid var(--line);scroll-margin-top:100px}
-.svc:last-child{border-bottom:1px solid var(--line)}
-.svc h3{font-size:clamp(26px,2.4vw,34px)}
-.svc .body{margin-top:14px}
-.svc .body p{color:var(--ink);max-width:680px}
+/* Služby: přehled nahoře, skupiny s výkresem a rozbalovacími řádky */
+.svc-ov{padding-block:clamp(48px,7vh,80px)}
+.svc-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,72px)}
+.svc-index h2{font-size:clamp(24px,2vw,30px);font-weight:600}
+.svc-index h2 a{text-decoration:none;color:inherit}
+.svc-index ul{margin:18px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.svc-index li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500;transition:color .2s}
+.svc-index li a::after{content:"";flex:none;width:18px;height:9px;background:currentColor;opacity:.35;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M0 5h20M16 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M0 5h20M16 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat center/contain;transition:opacity .2s,transform .3s var(--ease)}
+@media (hover:hover){.svc-index li a:hover{color:var(--brass-text)}.svc-index li a:hover::after{opacity:1;transform:translateX(4px)}}
+.svc-group{display:grid;grid-template-columns:4fr 6fr;gap:clamp(40px,6vw,104px);align-items:start}
+.svc-img{aspect-ratio:4/5;max-height:min(70vh,620px)}
+.svc-head{padding-bottom:clamp(20px,3vh,32px)}
+.svc-sec{scroll-margin-top:60px}
+.svc{display:block;border-top:1px solid var(--line);scroll-margin-top:100px}
+.svc-acc{border-bottom:1px solid var(--line)}
+.svc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;padding:24px 0}
+.svc summary::-webkit-details-marker{display:none}
+.svc[open] summary{padding-bottom:14px}
+.svc h3{font-size:clamp(22px,1.9vw,28px)}
+.svc .svc-lead{grid-column:1;display:block;margin-top:6px;color:var(--ink);max-width:620px}
+.svc .pm{grid-column:2;grid-row:1;position:relative;width:18px;height:18px}
+.svc .pm::before,.svc .pm::after{content:"";position:absolute;left:0;top:50%;width:18px;height:1px;background:var(--ink);transition:transform .4s var(--ease)}
+.svc .pm::after{transform:rotate(90deg)}
+.svc[open] .pm::after{transform:rotate(0)}
+@media (hover:hover){.svc summary:hover h3{color:var(--brass-text)}}
+.svc .body{padding:0 42px 28px 0;max-width:662px}
+.svc .body p{color:var(--ink)}
 .svc .body p + p{margin-top:16px}
-.svc-docs{margin:14px 0 0;padding:0;list-style:none;max-width:680px;border-bottom:1px solid var(--line)}
+.svc-static{padding:24px 0}
+.svc-docs{margin:16px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
 .svc-docs li{padding:10px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink)}
-.svc .body .svc-docs + p{margin-top:24px}
-.svc-list .svc .svc-cta{margin-top:22px}
+.svc-list .svc-cta{margin-top:clamp(28px,4vh,40px)}
+/* Výkresy na Službách: kratší dokreslení než na Jak to funguje */
+.svc-group .svc-draw.in .dw-step path{animation:dwdraw 1s var(--ease) var(--d,0s) forwards}
+.svc-group .svc-draw.in .dw-step .dw-sail{animation:dwdraw 1s var(--ease) var(--d,0s) forwards,dwfill .8s var(--ease) calc(var(--d,0s) + .6s) forwards}
+.svc-group .dw-note{transition:opacity .6s var(--ease) 1s}
 @media (max-width:900px){
-  .svc-group,.svc-group.rev{grid-template-columns:1fr;gap:36px}
-  .svc-group.rev .svc-img{order:0}
-  .svc-img{position:relative;top:0;aspect-ratio:16/10;max-height:none}
+  .svc-index{grid-template-columns:1fr;gap:36px}
+  .svc-group{grid-template-columns:1fr;gap:32px}
+  .svc-img{aspect-ratio:auto;max-height:none}
+  .svc .body{padding-right:0}
+  .svc-group .svc-draw svg{max-height:40vh}
 }
 
 /* Lodní výkres místo fotky: tenké linky, při zobrazení se jednou dokreslí */
