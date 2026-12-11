@@ -164,13 +164,13 @@ document.querySelectorAll('[data-voyage]').forEach(function(box){
 // Náš příběh: loď pluje podél kapitol
 document.querySelectorAll('[data-story]').forEach(function(track){
   var svg=track.querySelector('.st-svg'), route=svg.querySelector('.st-route'), trail=svg.querySelector('.st-trail'), dots=svg.querySelector('.st-dots'), boat=svg.querySelector('.vm-boat');
-  var chapters=[].slice.call(track.querySelectorAll('.chapter')), NS='http://www.w3.org/2000/svg', L=0, table=[], pts=[], H=0;
+  var chapters=[].slice.call(track.querySelectorAll('.chapter,.stage')), NS='http://www.w3.org/2000/svg', L=0, table=[], pts=[], H=0;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function setup(){
     H=track.offsetHeight; var W=svg.getBoundingClientRect().width||80;
     svg.setAttribute('viewBox','0 0 '+W+' '+H);
     pts=[{x:W*.5,y:0}];
-    chapters.forEach(function(ch,i){ pts.push({x:W*(i%2?.72:.28), y:ch.offsetTop+ch.offsetHeight/2}); });
+    chapters.forEach(function(ch,i){ var h=ch.classList.contains('stage')&&ch.querySelector('h2'); pts.push({x:W*(i%2?.72:.28), y:h?h.getBoundingClientRect().top-track.getBoundingClientRect().top+h.offsetHeight/2:ch.offsetTop+ch.offsetHeight/2}); });
     pts.push({x:W*.5,y:H});
     var d='M'+pts[0].x+' '+pts[0].y;
     for(var i=1;i<pts.length;i++){ var a=pts[i-1], b=pts[i], m=(b.y-a.y)/2; d+=' C'+a.x+' '+(a.y+m)+' '+b.x+' '+(b.y-m)+' '+b.x+' '+b.y; }
