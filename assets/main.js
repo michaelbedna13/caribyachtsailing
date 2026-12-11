@@ -489,3 +489,14 @@ document.querySelectorAll('.menu-dd').forEach(function(b){
   fromHash(true,true);
   window.addEventListener('hashchange',function(){ fromHash(true); });
 })();
+
+/* Časté otázky: odkaz na otázku (#kasa, #baleni…) ji rovnou otevře */
+(function(){
+  function openFromHash(){
+    var id=location.hash.slice(1); if(!id) return;
+    var d=document.getElementById(id);
+    if(d && d.tagName==='DETAILS'){ d.open=true; d.scrollIntoView({block:'start'}); }
+  }
+  openFromHash();
+  window.addEventListener('hashchange',openFromHash);
+})();
