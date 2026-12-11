@@ -574,60 +574,41 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 }
 
 /* Co je v ceně: předem a z lodní kasy */
-/* Jak to funguje: každá část stejně, nadpis vlevo, obsah vpravo */
-.guide-sec{padding:clamp(56px,7vw,104px) 0}
-.guide-sec + .guide-sec .guide{border-top:1px solid var(--line);padding-top:clamp(40px,5vw,64px)}
-.guide-sec + .guide-sec{padding-top:0}
-.guide{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,112px);align-items:start}
-.guide-side h2{font-size:clamp(28px,min(2.8vw,5vh),42px)}
-.guide-side p{margin-top:18px;color:var(--ink);max-width:380px}
-.guide-side .guide-cta{margin-top:28px}
-.guide-body{min-width:0}
-.guide-body h3{font-size:clamp(22px,1.9vw,28px)}
-.guide-more{margin-top:28px}
-.opt-list li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,3vw,48px);padding:26px 0;border-top:1px solid var(--line)}
-.opt-list li:first-child{border-top:0;padding-top:0}
-.opt-list li:last-child{border-bottom:1px solid var(--line)}
-.opt-key{font-weight:600;color:var(--ink)}
-.opt-list p + p{margin-top:6px;color:var(--ink)}
-.steps{position:relative;counter-reset:none}
-.steps li{position:relative;display:grid;grid-template-columns:calc((100% + 36px) * 4 / 11 - 36px) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:0 0 30px 36px}
-.steps li:last-child{padding-bottom:0}
-.steps li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border-radius:50%;background:var(--brass)}
-.steps li::after{content:"";position:absolute;left:5px;top:24px;bottom:-4px;width:1px;background:var(--line)}
-.steps li:last-child::after{display:none}
-.steps li:last-child::before{background:var(--white);border:1px solid var(--brass);width:9px;height:9px}
-.steps p{color:var(--ink)}
+/* Jak to funguje: cesta k vyplutí, části jsou zastávky na lince s lodí (stejná linka jako Náš příběh) */
+.journey-sec .story-track{padding-left:150px}
+.stage{scroll-margin-top:130px}
+.stage + .stage{margin-top:clamp(96px,12vw,168px)}
+.stage h2{font-size:clamp(34px,min(3.6vw,6vh),56px);max-width:16ch}
+.stage-intro{margin-top:18px;max-width:620px;color:var(--ink);font-size:clamp(17px,1.3vw,19px)}
+.stage > :nth-child(3){margin-top:clamp(36px,4vw,56px)}
+.stage-cta{margin-top:40px}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px)}
+.way{padding-top:24px;border-top:1px solid var(--ink)}
+.way h3{font-size:clamp(26px,2.3vw,34px)}
+.way-key{margin-top:14px;font-weight:600;color:var(--ink)}
+.way p + p{margin-top:8px;color:var(--ink)}
+.row4,.row3{display:grid;gap:clamp(24px,3vw,48px)}
+.row4{grid-template-columns:repeat(4,1fr)}
+.row3{grid-template-columns:repeat(3,1fr)}
+.row4 li,.row3 li{padding-top:22px;border-top:1px solid var(--line)}
+.row4 h3{font-size:clamp(22px,1.8vw,26px)}
+.row3 h4{font-family:var(--sans);font-size:17px;font-weight:600}
+.row4 p,.row3 p{margin-top:10px;color:var(--ink)}
 .cmp-boat{min-width:0}
 .cmp-boat .svc-draw{background:none;border:0;padding:0 0 8px;display:block}
-.cmp-boat .svc-draw svg{max-height:420px;margin-inline:auto;display:block}
+.cmp-boat .svc-draw svg{max-height:440px;margin-inline:auto;display:block}
 .cmp-boat .dw-t{font-size:17px}
 .cmp-boat .dw-box,.cmp-boat .dw-box ~ text{display:none}
-.cmp-boat h3{margin-top:12px}
+.cmp-boat h3{margin-top:12px;font-size:clamp(24px,2vw,30px)}
 .cmp-boat p{margin-top:6px;font-family:var(--sans);font-weight:400;font-size:16px;color:var(--stone)}
-.guide .compare{margin-top:0}
-.guide .cmp-head{align-items:end}
-.guide .budget-part{border-top-width:1px;border-top-color:var(--line)}
-.kasa{border-bottom:1px solid var(--line)}
-.kasa div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,3vw,48px);padding:18px 0;border-top:1px solid var(--line)}
-.kasa dt{font-weight:600;color:var(--ink)}
-.kasa dd{margin:0;color:var(--ink)}
-.guide .glossary{grid-template-columns:1fr 1fr}
-.guide .glossary div:first-child,.guide .glossary div:nth-child(2){border-top:0;padding-top:0}
-@media (min-width:861px){.guide .pack-grid{grid-template-columns:7fr 4fr}}
-.guide .faq details:first-child summary{padding-top:0}
-@media (max-width:900px){
-  .guide{grid-template-columns:1fr;gap:28px}
-  .guide-side p{max-width:none}
-}
-@media (max-width:600px){
-  .opt-list li,.steps li,.kasa div{grid-template-columns:1fr;gap:6px}
-  .guide .glossary{grid-template-columns:1fr}
-  .guide .glossary div:nth-child(2){border-top:1px solid var(--line);padding-top:24px}
-  .cmp-boat .svc-draw svg{max-height:300px}
-  .cmp-boat .dw-t{font-size:20px}
-  .cmp-boat p{font-size:14px}
-}
+.stage .compare{margin-top:clamp(36px,4vw,56px)}
+.stage .cmp-head{align-items:end}
+.stage .budget-part{border-top-width:1px;border-top-color:var(--ink)}
+@media (max-width:1000px){.row4{grid-template-columns:1fr 1fr;row-gap:36px}}
+@media (max-width:860px){.ways,.row3{grid-template-columns:1fr}.ways{gap:32px}.row3{gap:0}.row3 li{padding:18px 0}}
+@media (max-width:760px){.journey-sec .story-track{padding-left:44px}.stage h2{font-size:clamp(30px,8.4vw,40px)}}
+@media (max-width:560px){.row4{grid-template-columns:1fr;row-gap:0}.row4 li{padding:18px 0}
+  .cmp-boat .svc-draw svg{max-height:300px}.cmp-boat .dw-t{font-size:20px}.cmp-boat p{font-size:14px}}
 
 .budget{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,64px)}
 .budget-part{padding-top:26px;border-top:3px solid var(--brass)}
