@@ -571,11 +571,64 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:600px){.boats{grid-template-columns:1fr;gap:48px}.boat h3{font-size:26px}
   /* Na mobilu nadpis a popisek nad výkresem */
   .boat{display:flex;flex-direction:column}.boat h3{order:-2;margin-top:0}.boat .note{order:-1;margin:6px 0 16px}
-  /* Výkresy jsou pod sebou, proto nad srovnáním lišta s názvy sloupců, která zůstane nahoře */
-  .cmp-head{position:sticky;top:130px;z-index:2;padding:12px 0;background:var(--ivory);border-top:1px solid var(--line);font-size:20px}
 }
 
 /* Co je v ceně: předem a z lodní kasy */
+/* Jak to funguje: každá část stejně, nadpis vlevo, obsah vpravo */
+.guide-sec{padding:clamp(56px,7vw,104px) 0}
+.guide-sec + .guide-sec .guide{border-top:1px solid var(--line);padding-top:clamp(40px,5vw,64px)}
+.guide-sec + .guide-sec{padding-top:0}
+.guide{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,112px);align-items:start}
+.guide-side h2{font-size:clamp(28px,min(2.8vw,5vh),42px)}
+.guide-side p{margin-top:18px;color:var(--ink);max-width:380px}
+.guide-side .guide-cta{margin-top:28px}
+.guide-body{min-width:0}
+.guide-body h3{font-size:clamp(22px,1.9vw,28px)}
+.guide-more{margin-top:28px}
+.opt-list li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,3vw,48px);padding:26px 0;border-top:1px solid var(--line)}
+.opt-list li:first-child{border-top:0;padding-top:0}
+.opt-list li:last-child{border-bottom:1px solid var(--line)}
+.opt-key{font-weight:600;color:var(--ink)}
+.opt-list p + p{margin-top:6px;color:var(--ink)}
+.steps{position:relative;counter-reset:none}
+.steps li{position:relative;display:grid;grid-template-columns:calc((100% + 36px) * 4 / 11 - 36px) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:0 0 30px 36px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border-radius:50%;background:var(--brass)}
+.steps li::after{content:"";position:absolute;left:5px;top:24px;bottom:-4px;width:1px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps li:last-child::before{background:var(--white);border:1px solid var(--brass);width:9px;height:9px}
+.steps p{color:var(--ink)}
+.cmp-boat{min-width:0}
+.cmp-boat .svc-draw{background:none;border:0;padding:0 0 8px;display:block}
+.cmp-boat .svc-draw svg{max-height:420px;margin-inline:auto;display:block}
+.cmp-boat .dw-t{font-size:17px}
+.cmp-boat .dw-box,.cmp-boat .dw-box ~ text{display:none}
+.cmp-boat h3{margin-top:12px}
+.cmp-boat p{margin-top:6px;font-family:var(--sans);font-weight:400;font-size:16px;color:var(--stone)}
+.guide .compare{margin-top:0}
+.guide .cmp-head{align-items:end}
+.guide .budget-part{border-top-width:1px;border-top-color:var(--line)}
+.kasa{border-bottom:1px solid var(--line)}
+.kasa div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(16px,3vw,48px);padding:18px 0;border-top:1px solid var(--line)}
+.kasa dt{font-weight:600;color:var(--ink)}
+.kasa dd{margin:0;color:var(--ink)}
+.guide .glossary{grid-template-columns:1fr 1fr}
+.guide .glossary div:first-child,.guide .glossary div:nth-child(2){border-top:0;padding-top:0}
+@media (min-width:861px){.guide .pack-grid{grid-template-columns:7fr 4fr}}
+.guide .faq details:first-child summary{padding-top:0}
+@media (max-width:900px){
+  .guide{grid-template-columns:1fr;gap:28px}
+  .guide-side p{max-width:none}
+}
+@media (max-width:600px){
+  .opt-list li,.steps li,.kasa div{grid-template-columns:1fr;gap:6px}
+  .guide .glossary{grid-template-columns:1fr}
+  .guide .glossary div:nth-child(2){border-top:1px solid var(--line);padding-top:24px}
+  .cmp-boat .svc-draw svg{max-height:300px}
+  .cmp-boat .dw-t{font-size:20px}
+  .cmp-boat p{font-size:14px}
+}
+
 .budget{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,64px)}
 .budget-part{padding-top:26px;border-top:3px solid var(--brass)}
 .budget-part.kasa{border-top-color:var(--brass-light)}
