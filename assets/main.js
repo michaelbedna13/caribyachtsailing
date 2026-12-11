@@ -171,6 +171,7 @@ document.querySelectorAll('[data-story]').forEach(function(track){
     svg.setAttribute('viewBox','0 0 '+W+' '+H);
     pts=[{x:W*.5,y:0}];
     chapters.forEach(function(ch,i){ var h=ch.classList.contains('stage')&&ch.querySelector('h2'); pts.push({x:W*(i%2?.72:.28), y:h?h.getBoundingClientRect().top-track.getBoundingClientRect().top+h.offsetHeight/2:ch.offsetTop+ch.offsetHeight/2}); });
+    if(chapters[0]&&chapters[0].classList.contains('stage')) pts[0].x=W*.28;
     pts.push({x:W*.5,y:H});
     var d='M'+pts[0].x+' '+pts[0].y;
     for(var i=1;i<pts.length;i++){ var a=pts[i-1], b=pts[i], m=(b.y-a.y)/2; d+=' C'+a.x+' '+(a.y+m)+' '+b.x+' '+(b.y-m)+' '+b.x+' '+b.y; }
