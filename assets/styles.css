@@ -881,27 +881,27 @@ a.kicker:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:520px){.svc-grid{grid-template-columns:1fr}}
 
 /* Skupina služeb: velká fotka zůstává stát, vedle ní seznam; skupiny se střídají stranami */
-/* Služby: rejstřík s tenkými linkami, název vlevo, obsah vpravo */
-.svx-img{aspect-ratio:21/9;overflow:hidden;background:var(--ivory);margin-bottom:clamp(36px,6vh,64px)}
-.ivory .svx-img{background:var(--white)}
-.svx-img img{width:100%;height:100%;object-fit:cover}
-.svx-list{border-bottom:1px solid var(--line)}
-.svx{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,5vw,96px);padding:clamp(32px,5vh,52px) 0;border-top:1px solid var(--line);scroll-margin-top:100px}
-.svx h3{font-size:clamp(26px,2.4vw,36px);line-height:1.1;max-width:12ch}
-.svx-body{max-width:720px}
-.svx-body p{color:var(--ink)}
-.svx-body p + p{margin-top:16px}
-.svx-facts{margin:22px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
-.svx-facts li{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;padding:13px 0;border-top:1px solid var(--line)}
-.svx-facts li span:first-child{font-weight:500;color:var(--ink)}
-.svx-facts li span + span{font-size:15px;color:var(--stone)}
-.svx-plain li span:first-child{font-weight:400}
-.svx-body .svx-facts + p{margin-top:22px}
-.svx-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,48px);max-width:none}
-.svx-pair h4{font-size:20px;font-weight:600;margin-bottom:10px}
-.svx-cta{margin-top:clamp(36px,5vh,56px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
-@media (max-width:900px){.svx{grid-template-columns:1fr;gap:16px}.svx h3{max-width:none}}
-@media (max-width:640px){.svx-pair{grid-template-columns:1fr}.svx-pair h4{margin-top:6px}.svx-facts li{flex-direction:column;align-items:flex-start;gap:2px}.svx-img{aspect-ratio:4/3}}
+.svc-group{display:grid;grid-template-columns:5fr 6fr;gap:clamp(48px,7vw,120px);align-items:start}
+.svc-group.rev{grid-template-columns:6fr 5fr}
+.svc-group.rev .svc-img{order:2}
+.svc-img{position:sticky;top:110px;aspect-ratio:4/5;max-height:calc(100vh - 150px);overflow:hidden}
+.svc-img img{width:100%;height:100%;object-fit:cover}
+.svc-head{padding-bottom:clamp(24px,3.4vh,36px)}
+.svc{display:block;padding:clamp(26px,4vh,40px) 0;border-top:1px solid var(--line);scroll-margin-top:100px}
+.svc:last-child{border-bottom:1px solid var(--line)}
+.svc h3{font-size:clamp(26px,2.4vw,34px)}
+.svc .body{margin-top:14px}
+.svc .body p{color:var(--ink);max-width:680px}
+.svc .body p + p{margin-top:16px}
+.svc-docs{margin:14px 0 0;padding:0;list-style:none;max-width:680px;border-bottom:1px solid var(--line)}
+.svc-docs li{padding:10px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink)}
+.svc .body .svc-docs + p{margin-top:24px}
+.svc-list .svc .svc-cta{margin-top:22px}
+@media (max-width:900px){
+  .svc-group,.svc-group.rev{grid-template-columns:1fr;gap:36px}
+  .svc-group.rev .svc-img{order:0}
+  .svc-img{position:relative;top:0;aspect-ratio:16/10;max-height:none}
+}
 
 /* Lodní výkres místo fotky: tenké linky, při zobrazení se jednou dokreslí */
 .svc-draw{display:grid;place-items:center;padding:clamp(20px,3vw,44px);background:var(--ivory);border:1px solid var(--line)}
