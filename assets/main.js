@@ -271,7 +271,7 @@ document.querySelectorAll('[data-story]').forEach(function(track){
     var endpoint=form.dataset.endpoint||'';
     if(!/^https:\/\//.test(endpoint)){
       // Formulář ještě není napojený na Apps Script: otevře e-mail s poptávkou
-      location.href='mailto:info@caribyacht.cz?subject='+encodeURIComponent('Poptávka: '+form.elements.shrnuti.value)+'&body='+encodeURIComponent(fields().join('\n'));
+      location.href='mailto:strasilpavel@seznam.cz?subject='+encodeURIComponent('Poptávka: '+form.elements.shrnuti.value)+'&body='+encodeURIComponent(fields().join('\n'));
       status.textContent='Otevřeli jsme váš e-mail s předvyplněnou poptávkou. Stačí ji odeslat.'; return;
     }
     btn.disabled=true; var label=btn.textContent; btn.textContent='Odesílám';
@@ -280,7 +280,7 @@ document.querySelectorAll('[data-story]').forEach(function(track){
       .then(function(res){ if(!res||!res.ok) throw new Error(res&&res.error||'Chyba'); location.href=form.dataset.thanks+'?s='+encodeURIComponent(form.elements.shrnuti.value); })
       .catch(function(){
         btn.disabled=false; btn.textContent=label; status.className+=' err';
-        status.innerHTML='Odeslání se nepovedlo. Zkuste to prosím znovu, nebo nám napište na <a href="mailto:info@caribyacht.cz">info@caribyacht.cz</a> či zavolejte na <a href="tel:+420737168072">+420 737 168 072</a>.';
+        status.innerHTML='Odeslání se nepovedlo. Zkuste to prosím znovu, nebo nám napište na <a href="mailto:strasilpavel@seznam.cz">strasilpavel@seznam.cz</a> či zavolejte na <a href="tel:+420737168072">+420 737 168 072</a>.';
       });
   });
 })();

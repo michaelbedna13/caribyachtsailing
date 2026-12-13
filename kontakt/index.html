@@ -20,7 +20,7 @@
 <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/Nohemi-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Carib Yacht Sailing, s.r.o.", "url": "https://caribyacht.cz/", "telephone": "+420737168072", "email": "info@caribyacht.cz", "foundingDate": "2008", "founder": {"@type": "Person", "name": "Ing. Pavel Strašil"}, "address": {"@type": "PostalAddress", "streetAddress": "Šeříková 32", "addressLocality": "Brno-Jundrov", "postalCode": "637 00", "addressCountry": "CZ"}, "areaServed": "Worldwide", "description": "Soukromé a firemní plavby s vlastními kapitány."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Carib Yacht Sailing, s.r.o.", "url": "https://caribyacht.cz/", "telephone": "+420737168072", "email": "strasilpavel@seznam.cz", "foundingDate": "2008", "founder": {"@type": "Person", "name": "Ing. Pavel Strašil"}, "address": {"@type": "PostalAddress", "streetAddress": "Šeříková 32", "addressLocality": "Brno-Jundrov", "postalCode": "637 00", "addressCountry": "CZ"}, "areaServed": "Worldwide", "description": "Soukromé a firemní plavby s vlastními kapitány."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Úvod", "item": "https://caribyacht.cz/"}, {"@type": "ListItem", "position": 2, "name": "Kontakt", "item": "https://caribyacht.cz/kontakt/"}]}</script>
 </head>
 <body>
@@ -37,21 +37,81 @@
 </header>
 <div class="menu" id="menu" aria-hidden="true">
   <nav aria-label="Mobilní navigace"><a href="../">Úvod</a><span class="menu-row"><a href="../destinace/">Destinace</a><button class="menu-dd" type="button" aria-expanded="false" aria-controls="menu-oblasti" aria-label="Zobrazit oblasti"></button></span><span class="menu-sub" id="menu-oblasti" hidden><a href="../destinace/karibik/">Karibik</a><a href="../destinace/stredomori/">Středomoří</a><a href="../destinace/severni-more/">Severní moře</a><a href="../destinace/vzdalena-more/">Vzdálená moře</a></span><a href="../sluzby/">Služby</a><a href="../pro-firmy/">Pro firmy</a><a href="../nas-pribeh/">Náš příběh</a><a href="../jak-to-funguje/">Jak to funguje</a><a href="../kontakt/">Kontakt</a></nav>
-  <div class="menu-foot"><a href="tel:+420737168072">+420 737 168 072</a><a href="mailto:info@caribyacht.cz">info@caribyacht.cz</a></div>
+  <div class="menu-foot"><a href="tel:+420737168072">+420 737 168 072</a><a href="mailto:strasilpavel@seznam.cz">strasilpavel@seznam.cz</a></div>
 </div>
 <main id="obsah">
 <section class="page-head"><div class="wrap"><h1>Naplánujme vaši plavbu</h1><p class="sub">Napište nám, kdy byste chtěli vyplout a&nbsp;kolik vás bude. Ozveme se s&nbsp;návrhem trasy, lodi a&nbsp;ceny.</p></div></section>
-<section class="section ivory map-bg"><div class="wrap contact contact-simple">
+<section class="section ivory map-bg"><div class="wrap contact">
   <div class="contact-info">
     <h2>Zavolejte nebo napište</h2>
-    <p class="lead">Stačí pár vět: kdy byste chtěli vyplout, kolik vás bude a&nbsp;kam vás to táhne. Na telefonu jsou přímo kapitáni.</p>
+    <p class="lead">Na telefonu jsou přímo kapitáni. Nebo vyplňte poptávku a&nbsp;ozveme se vám.</p>
+    <dl class="people">
+      <div><dt>Pavel Strašil</dt><dd><a href="tel:+420737168072">+420 737 168 072</a></dd></div>
+      <div><dt>Lukáš Strašil</dt><dd><a href="tel:+420773611801">+420 773 611 801</a></dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:strasilpavel@seznam.cz">strasilpavel@seznam.cz</a></dd></div>
+      <div><dt>Sídlo</dt><dd><address>Carib Yacht Sailing, s.r.o.<br>Šeříková 32, 637 00 Brno-Jundrov</address></dd></div>
+    </dl>
   </div>
-  <dl class="people people-big">
-    <div><dt>Pavel Strašil</dt><dd><a href="tel:+420737168072">+420 737 168 072</a></dd></div>
-    <div><dt>Lukáš Strašil</dt><dd><a href="tel:+420773611801">+420 773 611 801</a></dd></div>
-    <div><dt>E-mail</dt><dd><a href="mailto:strasilpavel@seznam.cz">strasilpavel@seznam.cz</a></dd></div>
-    <div><dt>Sídlo</dt><dd><address>Carib Yacht Sailing, s.r.o.<br>Šeříková 32, 637 00 Brno-Jundrov</address></dd></div>
-  </dl>
+  <!-- Formulář posílá do Google Apps Scriptu (návod v google-apps-script/NAVOD.md). Dokud v data-endpoint není URL, otevře e-mail s předvyplněnou poptávkou. -->
+  <form id="poptavka" class="form-card qform" data-endpoint="VLOZTE_URL_APPS_SCRIPTU" data-thanks="../dekujeme/" novalidate>
+  <fieldset class="full qtype"><legend>O&nbsp;co máte zájem?</legend>
+    <div class="tiles">
+      <div class="tile"><input type="radio" name="typ" id="typ-soukroma" value="Soukromá plavba" data-key="soukroma"><label for="typ-soukroma"><strong>Soukromá plavba</strong><span>S&nbsp;kapitánem pro rodinu nebo přátele</span></label></div>
+      <div class="tile"><input type="radio" name="typ" id="typ-firemni" value="Firemní akce" data-key="firemni"><label for="typ-firemni"><strong>Firemní akce</strong><span>Teambuilding, regata, plavba pro vedení</span></label></div>
+      <div class="tile"><input type="radio" name="typ" id="typ-kurz" value="Kurz jachtingu" data-key="kurz"><label for="typ-kurz"><strong>Kurz jachtingu</strong><span>Kapitánský kurz, škola extrémního jachtingu</span></label></div>
+      <div class="tile"><input type="radio" name="typ" id="typ-pronajem" value="Pronájem lodi" data-key="pronajem"><label for="typ-pronajem"><strong>Pronájem lodi</strong><span>S&nbsp;kapitánem nebo bez něj</span></label></div>
+      <div class="tile"><input type="radio" name="typ" id="typ-sluzby" value="Služby pro majitele lodí" data-key="sluzby"><label for="typ-sluzby"><strong>Služby pro majitele lodí</strong><span>Technická kontrola, koupě lodi, přeplavba</span></label></div>
+    </div>
+  </fieldset>
+  <div class="qgroups">
+    <fieldset class="qgroup" data-for="soukroma" hidden disabled>
+      <div class="field full"><label for="s-dest">Kam</label><select id="s-dest" name="destinace"><option value="">Vyberte</option><option>Poraďte s&nbsp;výběrem</option><optgroup label="Plán plaveb 2027"><option>Plán plaveb 2027: Karibik, březen a duben</option><option>Plán plaveb 2027: Francouzská Polynésie, duben až červen</option><option>Plán plaveb 2027: Jónské ostrovy a Sporady, květen</option><option>Plán plaveb 2027: Sardinie a Korsika, červen</option><option>Plán plaveb 2027: Dětská plavba u Dubrovníku, srpen</option><option>Plán plaveb 2027: Řecké ostrovy, září</option><option>Plán plaveb 2027: Thajsko a Karibik, říjen až prosinec</option></optgroup><optgroup label="Karibik"><option>Karibik</option><option>Kuba</option><option>Návětrné ostrovy</option><option>Závětrné ostrovy</option></optgroup><optgroup label="Středomoří"><option>Středomoří</option><option>Baleárské ostrovy</option><option>Francie</option><option>Itálie</option><option>Chorvatsko</option><option>Řecko</option><option>Turecko</option></optgroup><optgroup label="Severní moře"><option>Severní moře</option><option>Norsko</option><option>Švédsko</option><option>Island</option><option>Irsko</option><option>Německo</option><option>Dánsko</option></optgroup><optgroup label="Vzdálená moře"><option>Vzdálená moře</option><option>Bahamy</option><option>Francouzská Polynésie</option><option>Seychely</option><option>Maledivy</option><option>Thajsko</option></optgroup><option>Jinam, napíšu do zprávy</option></select></div>
+      <div class="field"><label for="tm-s">Kdy</label><div class="duo"><select id="tm-s" name="termin_m"><option value="">Měsíc</option><option>Leden</option><option>Únor</option><option>Březen</option><option>Duben</option><option>Květen</option><option>Červen</option><option>Červenec</option><option>Srpen</option><option>Září</option><option>Říjen</option><option>Listopad</option><option>Prosinec</option><option>Zatím nevím</option></select><select class="years" name="termin_y" aria-label="Rok"></select></div><label class="check"><input type="checkbox" name="termin_flex" value="ano"> Termín je flexibilní</label></div>
+      <div class="field"><label for="s-delka">Na jak dlouho</label><select id="s-delka" name="delka"><option value="">Vyberte</option><option>Prodloužený víkend</option><option>Týden</option><option>10 dní</option><option>Dva týdny</option><option>Déle</option></select></div>
+      <div class="field"><label for="s-dosp">Dospělí</label><input id="s-dosp" name="dospeli" type="number" min="1" max="40" inputmode="numeric"></div>
+      <div class="field"><label for="s-deti">Děti</label><input id="s-deti" name="deti" type="number" min="0" max="20" inputmode="numeric"></div>
+      <div class="field full" data-show-when="deti:>0" hidden><label for="s-vek">Věk dětí</label><input id="s-vek" name="vek_deti" type="text" placeholder="Například 6 a&nbsp;9 let"></div>
+    </fieldset>
+    <fieldset class="qgroup" data-for="firemni" hidden disabled>
+      <div class="field"><label for="f-firma">Firma</label><input id="f-firma" name="firma" type="text"></div>
+      <div class="field"><label for="f-ucast">Počet účastníků</label><input id="f-ucast" name="ucastnici" type="number" min="2" max="200" inputmode="numeric"></div>
+      <div class="field"><label for="f-format">Typ akce</label><select id="f-format" name="format"><option value="">Vyberte</option><option>Teambuilding na jachtě</option><option>Firemní regata</option><option>Manažerská jachta</option><option>Zatím nevím</option></select></div>
+      <div class="field"><label for="f-dest">Kam</label><select id="f-dest" name="destinace"><option value="">Vyberte</option><option>Poraďte s&nbsp;výběrem</option><optgroup label="Plán plaveb 2027"><option>Plán plaveb 2027: Karibik, březen a duben</option><option>Plán plaveb 2027: Francouzská Polynésie, duben až červen</option><option>Plán plaveb 2027: Jónské ostrovy a Sporady, květen</option><option>Plán plaveb 2027: Sardinie a Korsika, červen</option><option>Plán plaveb 2027: Dětská plavba u Dubrovníku, srpen</option><option>Plán plaveb 2027: Řecké ostrovy, září</option><option>Plán plaveb 2027: Thajsko a Karibik, říjen až prosinec</option></optgroup><optgroup label="Karibik"><option>Karibik</option><option>Kuba</option><option>Návětrné ostrovy</option><option>Závětrné ostrovy</option></optgroup><optgroup label="Středomoří"><option>Středomoří</option><option>Baleárské ostrovy</option><option>Francie</option><option>Itálie</option><option>Chorvatsko</option><option>Řecko</option><option>Turecko</option></optgroup><optgroup label="Severní moře"><option>Severní moře</option><option>Norsko</option><option>Švédsko</option><option>Island</option><option>Irsko</option><option>Německo</option><option>Dánsko</option></optgroup><optgroup label="Vzdálená moře"><option>Vzdálená moře</option><option>Bahamy</option><option>Francouzská Polynésie</option><option>Seychely</option><option>Maledivy</option><option>Thajsko</option></optgroup><option>Jinam, napíšu do zprávy</option></select></div>
+      <div class="field"><label for="tm-f">Kdy</label><div class="duo"><select id="tm-f" name="termin_m"><option value="">Měsíc</option><option>Leden</option><option>Únor</option><option>Březen</option><option>Duben</option><option>Květen</option><option>Červen</option><option>Červenec</option><option>Srpen</option><option>Září</option><option>Říjen</option><option>Listopad</option><option>Prosinec</option><option>Zatím nevím</option></select><select class="years" name="termin_y" aria-label="Rok"></select></div><label class="check"><input type="checkbox" name="termin_flex" value="ano"> Termín je flexibilní</label></div>
+    </fieldset>
+    <fieldset class="qgroup" data-for="kurz" hidden disabled>
+      <div class="field"><label for="k-kurz">Kurz</label><select id="k-kurz" name="kurz"><option value="">Vyberte</option><option>Kapitánský kurz</option><option>Škola extrémního jachtingu</option></select></div>
+      <div class="field"><label for="k-pocet">Počet osob</label><input id="k-pocet" name="pocet_osob" type="number" min="1" max="20" inputmode="numeric"></div>
+      <div class="field"><label for="tm-k">Kdy</label><div class="duo"><select id="tm-k" name="termin_m"><option value="">Měsíc</option><option>Leden</option><option>Únor</option><option>Březen</option><option>Duben</option><option>Květen</option><option>Červen</option><option>Červenec</option><option>Srpen</option><option>Září</option><option>Říjen</option><option>Listopad</option><option>Prosinec</option><option>Zatím nevím</option></select><select class="years" name="termin_y" aria-label="Rok"></select></div><label class="check"><input type="checkbox" name="termin_flex" value="ano"> Termín je flexibilní</label></div>
+    </fieldset>
+    <fieldset class="qgroup" data-for="pronajem" hidden disabled>
+      <div class="field"><label for="p-typ">Pronájem</label><select id="p-typ" name="pronajem_typ"><option value="">Vyberte</option><option>S kapitánem</option><option>Bez kapitána</option></select></div>
+      <div class="field"><label for="p-lod">Loď</label><select id="p-lod" name="lod"><option value="">Vyberte</option><option>Plachetnice</option><option>Katamarán</option><option>Motorová jachta</option><option>Poraďte s výběrem</option></select></div>
+      <div class="field full" data-show-when="pronajem_typ:Bez kapitána" hidden><label for="p-prukaz">Kapitánský průkaz</label><input id="p-prukaz" name="prukaz" type="text" placeholder="Například ICC, průkaz VMP"></div>
+      <div class="field"><label for="p-dest">Kam</label><select id="p-dest" name="destinace"><option value="">Vyberte</option><option>Poraďte s&nbsp;výběrem</option><optgroup label="Plán plaveb 2027"><option>Plán plaveb 2027: Karibik, březen a duben</option><option>Plán plaveb 2027: Francouzská Polynésie, duben až červen</option><option>Plán plaveb 2027: Jónské ostrovy a Sporady, květen</option><option>Plán plaveb 2027: Sardinie a Korsika, červen</option><option>Plán plaveb 2027: Dětská plavba u Dubrovníku, srpen</option><option>Plán plaveb 2027: Řecké ostrovy, září</option><option>Plán plaveb 2027: Thajsko a Karibik, říjen až prosinec</option></optgroup><optgroup label="Karibik"><option>Karibik</option><option>Kuba</option><option>Návětrné ostrovy</option><option>Závětrné ostrovy</option></optgroup><optgroup label="Středomoří"><option>Středomoří</option><option>Baleárské ostrovy</option><option>Francie</option><option>Itálie</option><option>Chorvatsko</option><option>Řecko</option><option>Turecko</option></optgroup><optgroup label="Severní moře"><option>Severní moře</option><option>Norsko</option><option>Švédsko</option><option>Island</option><option>Irsko</option><option>Německo</option><option>Dánsko</option></optgroup><optgroup label="Vzdálená moře"><option>Vzdálená moře</option><option>Bahamy</option><option>Francouzská Polynésie</option><option>Seychely</option><option>Maledivy</option><option>Thajsko</option></optgroup><option>Jinam, napíšu do zprávy</option></select></div>
+      <div class="field"><label for="tm-p">Kdy</label><div class="duo"><select id="tm-p" name="termin_m"><option value="">Měsíc</option><option>Leden</option><option>Únor</option><option>Březen</option><option>Duben</option><option>Květen</option><option>Červen</option><option>Červenec</option><option>Srpen</option><option>Září</option><option>Říjen</option><option>Listopad</option><option>Prosinec</option><option>Zatím nevím</option></select><select class="years" name="termin_y" aria-label="Rok"></select></div><label class="check"><input type="checkbox" name="termin_flex" value="ano"> Termín je flexibilní</label></div>
+    </fieldset>
+    <fieldset class="qgroup" data-for="sluzby" hidden disabled>
+      <div class="field"><label for="j-sluzba">Služba</label><select id="j-sluzba" name="sluzba"><option value="">Vyberte</option><option>Technická kontrola</option><option>Poradenství při koupi lodi</option><option>Přeplavba lodi</option></select></div>
+      <div class="field"><label for="j-lod">Vaše loď</label><input id="j-lod" name="lod_majitel" type="text" placeholder="Typ a délka lodi"></div>
+      <div class="qpair full" data-show-when="sluzba:Přeplavba lodi" hidden><div class="field"><label for="j-odkud">Odkud</label><input id="j-odkud" name="odkud" type="text"></div><div class="field"><label for="j-kam">Kam</label><input id="j-kam" name="kam" type="text"></div></div>
+      <div class="field full" data-show-when="sluzba:Technická kontrola" hidden><label for="j-kot">Kde loď kotví</label><input id="j-kot" name="kotviste" type="text"></div>
+    </fieldset>
+  </div>
+  <fieldset class="full qcontact" hidden disabled><legend>Na&nbsp;koho se obrátíme</legend>
+    <div class="qcontact-grid">
+      <div class="field"><label for="c-jmeno">Jméno a&nbsp;příjmení <span class="req">*</span></label><input id="c-jmeno" name="jmeno" type="text" required autocomplete="name"></div>
+      <div class="field"><label for="c-email">E-mail <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="c-tel">Telefon</label><input id="c-tel" name="telefon" type="tel" autocomplete="tel"></div>
+      <div class="field full"><label for="c-zprava">Zpráva</label><textarea id="c-zprava" name="zprava" placeholder="Cokoli, co bychom měli vědět"></textarea></div>
+    </div>
+  </fieldset>
+  <div class="qsummary" hidden><span>Vaše poptávka</span><p id="qsum"></p></div>
+  <input type="hidden" name="shrnuti"><input type="hidden" name="termin"><input type="hidden" name="stranka"><input type="hidden" name="_t">
+  <div class="hp" aria-hidden="true"><label>Nevyplňujte <input type="text" name="_hp" tabindex="-1" autocomplete="off"></label></div>
+  <div class="full submit" hidden><button class="btn btn-solid" type="submit">Odeslat poptávku</button><p class="note">Údaje použijeme jen k&nbsp;odpovědi na vaši poptávku.</p></div>
+  <p id="qstatus" class="form-status full" role="status" aria-live="polite"></p>
+</form>
 </div></section>
 <section class="section refs-on-white">
   <!-- Reference od hostů, poslal P. Strašil (e-mail). OVĚŘIT: Polynésie je podle e-mailu od paní Heleny W., u ostatních doplnit jméno a destinaci; souhlas hostů se zveřejněním. Třetí citace je výňatek z delší recenze. -->
@@ -70,7 +130,7 @@
       </div>
       <div><h2>Destinace</h2><ul><li><a href="../destinace/karibik/">Karibik</a></li><li><a href="../destinace/stredomori/">Středomoří</a></li><li><a href="../destinace/severni-more/">Severní moře</a></li><li><a href="../destinace/vzdalena-more/">Vzdálená moře</a></li></ul></div>
       <div><h2>Informace</h2><ul><li><a href="../plan-plaveb/">Plán plaveb</a></li><li><a href="../sluzby/">Služby</a></li><li><a href="../pro-firmy/">Pro firmy</a></li><li><a href="../nas-pribeh/">Náš příběh</a></li><li><a href="../jak-to-funguje/">Jak to funguje</a></li><li><a href="../jak-to-funguje/#slovnik">Jachtařský slovník</a></li></ul></div>
-      <div><h2>Kontakt</h2><ul><li><a href="tel:+420737168072">+420 737 168 072</a></li><li><a href="mailto:info@caribyacht.cz">info@caribyacht.cz</a></li><li><a href="https://www.facebook.com/CaribYachtSailing" rel="noopener">Facebook</a></li><li><address>Šeříková 32<br>637 00 Brno-Jundrov</address></li></ul></div>
+      <div><h2>Kontakt</h2><ul><li><a href="tel:+420737168072">+420 737 168 072</a></li><li><a href="mailto:strasilpavel@seznam.cz">strasilpavel@seznam.cz</a></li><li><a href="https://www.facebook.com/CaribYachtSailing" rel="noopener">Facebook</a></li><li><address>Šeříková 32<br>637 00 Brno-Jundrov</address></li></ul></div>
     </div>
     <div class="footer-bottom"><span>© <span id="y">2026</span> Carib Yacht Sailing, s.r.o.</span></div>
   </div>
