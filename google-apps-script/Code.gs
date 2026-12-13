@@ -7,7 +7,7 @@
 
 const CONFIG = {
   SHEET_NAME: 'Poptávky',
-  NOTIFY_TO: 'info@caribyacht.cz',        // kam chodí nové poptávky (lze více adres oddělených čárkou)
+  NOTIFY_TO: 'strasilpavel@seznam.cz',        // kam chodí nové poptávky (lze více adres oddělených čárkou)
   FROM_NAME: 'Carib Yacht Sailing',
   PHONE: '+420 737 168 072',
   PHONE_NAME: 'Pavel Strašil',
